@@ -31,7 +31,7 @@ import io.seqera.tower.model.SubmitWorkflowLaunchRequest;
 import io.seqera.tower.model.SubmitWorkflowLaunchResponse;
 import io.seqera.tower.model.WorkflowLaunchRequest;
 import io.seqera.tower.model.WorkflowLaunchResponse;
-import io.seqera.tower.model.WorkflowMaxDbDto;
+import io.seqera.tower.model.WorkflowDescribeResponseDto;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Mixin;
@@ -78,7 +78,7 @@ public class RelaunchCmd extends AbstractRunsCmd {
             throw new TowerException("Not allowed to change '--work-dir' option when resuming. Use '--no-resume' if you want to relaunch into a different working directory without resuming.");
         }
 
-        WorkflowMaxDbDto workflow = workflowById(wspId, id, NO_WORKFLOW_ATTRIBUTES).getWorkflow();
+        WorkflowDescribeResponseDto workflow = workflowById(wspId, id, NO_WORKFLOW_ATTRIBUTES).getWorkflow();
         WorkflowLaunchResponse launch = workflowLaunchResponse(workflow.getId(), wspId);
 
         ComputeEnvResponseDto ce = null;
@@ -118,7 +118,8 @@ public class RelaunchCmd extends AbstractRunsCmd {
                 .launchContainer(launchContainer)
                 // 'revision' above already carries the commit to run, so an inherited commitId would pin the
                 // relaunch to the original commit and ignore both the resume commit and '--revision'.
-                .commitId(null)
+                // Only an explicit '--commit-id' pins it, as in 'tw launch'.
+                .commitId(opts.commitId)
                 ;
 
         opts.applyNullableOptions(workflowLaunchRequest);

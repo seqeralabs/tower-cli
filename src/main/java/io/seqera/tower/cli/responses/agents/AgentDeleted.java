@@ -14,11 +14,23 @@
  * limitations under the License.
  */
 
-package io.seqera.tower.cli.exceptions;
 
-public class MembersMultiplicityException extends TowerException {
+package io.seqera.tower.cli.responses.agents;
 
-    public MembersMultiplicityException(String user, Long orgId) {
-        super(String.format("Multiple members were found for the '%s' keyword %d organization", user, orgId));
+import io.seqera.tower.cli.responses.Response;
+
+public class AgentDeleted extends Response {
+
+    public final String workspaceRef;
+    public final String agentName;
+
+    public AgentDeleted(String workspaceRef, String agentName) {
+        this.workspaceRef = workspaceRef;
+        this.agentName = agentName;
+    }
+
+    @Override
+    public String toString() {
+        return ansi(String.format("%n  @|yellow Agent '%s' deleted at %s workspace|@%n", agentName, workspaceRef));
     }
 }

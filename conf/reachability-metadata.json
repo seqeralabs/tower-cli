@@ -229,6 +229,15 @@
       ]
     },
     {
+      "type": "io.seqera.tower.cli.commands.AgentsCmd",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
       "type": "io.seqera.tower.cli.commands.CollaboratorsCmd",
       "allDeclaredFields": true,
       "allDeclaredMethods": true,
@@ -409,6 +418,15 @@
     {
       "type": "io.seqera.tower.cli.commands.SecretsCmd",
       "allDeclaredFields": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.ServiceAccountsCmd",
       "methods": [
         {
           "name": "<init>",
@@ -621,6 +639,289 @@
       "type": "io.seqera.tower.cli.commands.actions.add.AddTowerCmd",
       "allDeclaredFields": true,
       "allDeclaredMethods": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.AbstractAgentsCmd"
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.AddCmd",
+      "fields": [
+        {
+          "name": "description"
+        },
+        {
+          "name": "githubAppCredentialsId"
+        },
+        {
+          "name": "instructions"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "serviceAccount"
+        },
+        {
+          "name": "workspace"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.AgentInstructionsOptions",
+      "fields": [
+        {
+          "name": "file"
+        },
+        {
+          "name": "text"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.AgentRefOptions",
+      "fields": [
+        {
+          "name": "agent"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.AgentRefOptions$AgentRef",
+      "fields": [
+        {
+          "name": "id"
+        },
+        {
+          "name": "name"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.AgentServiceAccountOptions",
+      "fields": [
+        {
+          "name": "id"
+        },
+        {
+          "name": "name"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.DeleteCmd",
+      "fields": [
+        {
+          "name": "ref"
+        },
+        {
+          "name": "workspace"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.DisableCmd",
+      "fields": [
+        {
+          "name": "ref"
+        },
+        {
+          "name": "workspace"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.EnableCmd",
+      "fields": [
+        {
+          "name": "ref"
+        },
+        {
+          "name": "workspace"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.LaunchCmd",
+      "fields": [
+        {
+          "name": "agentRef"
+        },
+        {
+          "name": "instructions"
+        },
+        {
+          "name": "workspace"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.ListCmd",
+      "fields": [
+        {
+          "name": "filter"
+        },
+        {
+          "name": "paginationOptions"
+        },
+        {
+          "name": "workspace"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.UpdateCmd",
+      "fields": [
+        {
+          "name": "description"
+        },
+        {
+          "name": "githubAppCredentialsId"
+        },
+        {
+          "name": "instructions"
+        },
+        {
+          "name": "newName"
+        },
+        {
+          "name": "ref"
+        },
+        {
+          "name": "serviceAccount"
+        },
+        {
+          "name": "workspace"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.ViewCmd",
+      "fields": [
+        {
+          "name": "ref"
+        },
+        {
+          "name": "workspace"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.runs.ListCmd",
+      "fields": [
+        {
+          "name": "filter"
+        },
+        {
+          "name": "paginationOptions"
+        },
+        {
+          "name": "workspace"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.runs.RunsCmd",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.agents.runs.ViewCmd",
+      "fields": [
+        {
+          "name": "id"
+        },
+        {
+          "name": "workspace"
+        }
+      ],
       "methods": [
         {
           "name": "<init>",
@@ -3927,6 +4228,151 @@
       ]
     },
     {
+      "type": "io.seqera.tower.cli.commands.serviceaccounts.AbstractServiceAccountsCmd"
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.serviceaccounts.AddCmd",
+      "fields": [
+        {
+          "name": "description"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "organizationRef"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.serviceaccounts.DeleteCmd",
+      "fields": [
+        {
+          "name": "organizationRef"
+        },
+        {
+          "name": "ref"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.serviceaccounts.ListCmd",
+      "fields": [
+        {
+          "name": "paginationOptions"
+        },
+        {
+          "name": "scope"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.serviceaccounts.ListCmd$Scope",
+      "fields": [
+        {
+          "name": "organizationRef"
+        },
+        {
+          "name": "workspaceRef"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.serviceaccounts.ServiceAccountRefOptions",
+      "fields": [
+        {
+          "name": "serviceAccount"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.serviceaccounts.ServiceAccountRefOptions$ServiceAccountRef",
+      "fields": [
+        {
+          "name": "id"
+        },
+        {
+          "name": "name"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.serviceaccounts.UpdateCmd",
+      "fields": [
+        {
+          "name": "description"
+        },
+        {
+          "name": "newName"
+        },
+        {
+          "name": "organizationRef"
+        },
+        {
+          "name": "ref"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.serviceaccounts.ViewCmd",
+      "fields": [
+        {
+          "name": "organizationRef"
+        },
+        {
+          "name": "ref"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
       "type": "io.seqera.tower.cli.commands.sshkeys.AbstractSshKeysCmd"
     },
     {
@@ -4751,6 +5197,38 @@
       "allDeclaredConstructors": true
     },
     {
+      "type": "io.seqera.tower.cli.responses.agents.AgentAdded",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.agents.AgentDeleted",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.agents.AgentLaunched",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.agents.AgentRunView",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.agents.AgentRunsList",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.agents.AgentUpdated",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.agents.AgentView",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.agents.AgentsList",
+      "allDeclaredFields": true
+    },
+    {
       "type": "io.seqera.tower.cli.responses.collaborators.CollaboratorsList",
       "allDeclaredFields": true,
       "allDeclaredMethods": true,
@@ -5215,6 +5693,26 @@
       "allDeclaredFields": true
     },
     {
+      "type": "io.seqera.tower.cli.responses.serviceaccounts.ServiceAccountAdded",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.serviceaccounts.ServiceAccountDeleted",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.serviceaccounts.ServiceAccountUpdated",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.serviceaccounts.ServiceAccountView",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.serviceaccounts.ServiceAccountsList",
+      "allDeclaredFields": true
+    },
+    {
       "type": "io.seqera.tower.cli.responses.sshkeys.SshKeyAdded",
       "allDeclaredFields": true
     },
@@ -5456,6 +5954,46 @@
             "java.lang.String",
             "java.lang.Boolean"
           ]
+        },
+        {
+          "name": "equals",
+          "parameterTypes": [
+            "java.lang.Object"
+          ]
+        },
+        {
+          "name": "getActualInstance",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActualInstanceRecursively",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSchemaType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSchemas",
+          "parameterTypes": []
+        },
+        {
+          "name": "hashCode",
+          "parameterTypes": []
+        },
+        {
+          "name": "isNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "setActualInstance",
+          "parameterTypes": [
+            "java.lang.Object"
+          ]
+        },
+        {
+          "name": "toString",
+          "parameterTypes": []
         }
       ]
     },
@@ -7407,6 +7945,10 @@
           "parameterTypes": []
         },
         {
+          "name": "getSandboxAutoChange",
+          "parameterTypes": []
+        },
+        {
           "name": "getServiceAccountId",
           "parameterTypes": []
         },
@@ -7424,6 +7966,22 @@
         },
         {
           "name": "getStatus",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStudioSandbox",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStudioSandboxName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStudioSandboxName_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStudioSandbox_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -7484,6 +8042,12 @@
           "name": "name",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "sandboxAutoChange",
+          "parameterTypes": [
+            "java.lang.Boolean"
           ]
         },
         {
@@ -7595,6 +8159,12 @@
           ]
         },
         {
+          "name": "setSandboxAutoChange",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
           "name": "setServiceAccountId",
           "parameterTypes": [
             "java.lang.Long"
@@ -7622,6 +8192,30 @@
           "name": "setStatus",
           "parameterTypes": [
             "io.seqera.tower.model.AgentStatus"
+          ]
+        },
+        {
+          "name": "setStudioSandbox",
+          "parameterTypes": [
+            "io.seqera.tower.model.AgentStudioSandbox"
+          ]
+        },
+        {
+          "name": "setStudioSandboxName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setStudioSandboxName_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setStudioSandbox_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -7658,6 +8252,18 @@
           "name": "status",
           "parameterTypes": [
             "io.seqera.tower.model.AgentStatus"
+          ]
+        },
+        {
+          "name": "studioSandbox",
+          "parameterTypes": [
+            "io.seqera.tower.model.AgentStudioSandbox"
+          ]
+        },
+        {
+          "name": "studioSandboxName",
+          "parameterTypes": [
+            "java.lang.String"
           ]
         },
         {
@@ -9251,6 +9857,24 @@
         {
           "name": "<init>",
           "parameterTypes": [
+            "io.seqera.tower.model.AgentImage"
+          ]
+        },
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "io.seqera.tower.model.AgentRunImage"
+          ]
+        },
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "io.seqera.tower.model.AiChatThreadImage"
+          ]
+        },
+        {
+          "name": "<init>",
+          "parameterTypes": [
             "io.seqera.tower.model.ComputeEnvImage"
           ]
         },
@@ -9460,6 +10084,18 @@
         },
         {
           "name": "getActualInstance",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAgentImage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAgentRunImage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAiChatThreadImage",
           "parameterTypes": []
         },
         {
@@ -10999,6 +11635,22 @@
           "parameterTypes": []
         },
         {
+          "name": "getGlobalCacheEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCacheEnabled_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCachePath",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCachePath_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getGpuEnabled",
           "parameterTypes": []
         },
@@ -11079,6 +11731,10 @@
           "parameterTypes": []
         },
         {
+          "name": "getSecretsKmsKeyId_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getSecurityGroups",
           "parameterTypes": []
         },
@@ -11105,6 +11761,18 @@
         {
           "name": "getWorkDir",
           "parameterTypes": []
+        },
+        {
+          "name": "globalCacheEnabled",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "globalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
         },
         {
           "name": "gpuEnabled",
@@ -11303,6 +11971,30 @@
           ]
         },
         {
+          "name": "setGlobalCacheEnabled",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "setGlobalCacheEnabled_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setGpuEnabled",
           "parameterTypes": [
             "java.lang.Boolean"
@@ -11420,6 +12112,12 @@
           "name": "setSecretsKmsKeyId",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setSecretsKmsKeyId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -11964,6 +12662,14 @@
           "parameterTypes": []
         },
         {
+          "name": "getLowPriority",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLowPriority_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getVmCount",
           "parameterTypes": []
         },
@@ -11982,6 +12688,12 @@
           ]
         },
         {
+          "name": "lowPriority",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
           "name": "setAutoScale",
           "parameterTypes": [
             "java.lang.Boolean"
@@ -11995,6 +12707,18 @@
         },
         {
           "name": "setBootDiskSizeGB_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setLowPriority",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "setLowPriority_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
           ]
@@ -12147,6 +12871,22 @@
           "parameterTypes": []
         },
         {
+          "name": "getGlobalCacheEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCacheEnabled_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCachePath",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCachePath_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getInstanceType",
           "parameterTypes": []
         },
@@ -12213,6 +12953,18 @@
         {
           "name": "getWaveEnabled",
           "parameterTypes": []
+        },
+        {
+          "name": "globalCacheEnabled",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "globalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
         },
         {
           "name": "hashCode",
@@ -12340,6 +13092,30 @@
         },
         {
           "name": "setFusionVersion_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setGlobalCacheEnabled",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "setGlobalCacheEnabled_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
           ]
@@ -14846,6 +15622,12 @@
           "parameterTypes": []
         },
         {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.util.Map"
+          ]
+        },
+        {
           "name": "addLabelsItem",
           "parameterTypes": [
             "io.seqera.tower.model.LabelDbDto"
@@ -14912,6 +15694,14 @@
         },
         {
           "name": "getAwsAccountId_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBucketPolicies",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBucketPolicies_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -15102,6 +15892,12 @@
         },
         {
           "name": "setAwsAccountId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setBucketPolicies_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
           ]
@@ -16048,11 +16844,23 @@
           "parameterTypes": []
         },
         {
+          "name": "getSandboxAutoChange",
+          "parameterTypes": []
+        },
+        {
           "name": "getServiceAccountId",
           "parameterTypes": []
         },
         {
           "name": "getServiceAccountId_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStudioSandbox",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStudioSandbox_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -16087,6 +16895,12 @@
           "name": "name",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "sandboxAutoChange",
+          "parameterTypes": [
+            "java.lang.Boolean"
           ]
         },
         {
@@ -16144,6 +16958,12 @@
           ]
         },
         {
+          "name": "setSandboxAutoChange",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
           "name": "setServiceAccountId",
           "parameterTypes": [
             "java.lang.Long"
@@ -16151,6 +16971,18 @@
         },
         {
           "name": "setServiceAccountId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setStudioSandbox",
+          "parameterTypes": [
+            "io.seqera.tower.model.AgentStudioSandbox"
+          ]
+        },
+        {
+          "name": "setStudioSandbox_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
           ]
@@ -16171,6 +17003,12 @@
           "name": "setTemplateId_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "studioSandbox",
+          "parameterTypes": [
+            "io.seqera.tower.model.AgentStudioSandbox"
           ]
         },
         {
@@ -20268,6 +21106,10 @@
           "parameterTypes": []
         },
         {
+          "name": "getStatusReason",
+          "parameterTypes": []
+        },
+        {
           "name": "hashCode",
           "parameterTypes": []
         },
@@ -20338,9 +21180,21 @@
           ]
         },
         {
+          "name": "setStatusReason",
+          "parameterTypes": [
+            "io.seqera.tower.model.StudioCheckpointStatusReason"
+          ]
+        },
+        {
           "name": "status",
           "parameterTypes": [
             "io.seqera.tower.model.StudioCheckpointStatus"
+          ]
+        },
+        {
+          "name": "statusReason",
+          "parameterTypes": [
+            "io.seqera.tower.model.StudioCheckpointStatusReason"
           ]
         },
         {
@@ -20409,6 +21263,18 @@
           "parameterTypes": []
         },
         {
+          "name": "addAllowBucketsItem",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "allowBuckets",
+          "parameterTypes": [
+            "java.util.List"
+          ]
+        },
+        {
           "name": "credentialsId",
           "parameterTypes": [
             "java.lang.String"
@@ -20419,6 +21285,14 @@
           "parameterTypes": [
             "java.lang.Object"
           ]
+        },
+        {
+          "name": "getAllowBuckets",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAllowBuckets_JsonNullable",
+          "parameterTypes": []
         },
         {
           "name": "getCredentialsId",
@@ -20435,6 +21309,18 @@
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "setAllowBuckets",
+          "parameterTypes": [
+            "java.util.List"
+          ]
+        },
+        {
+          "name": "setAllowBuckets_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "setCredentialsId",
@@ -21235,6 +22121,12 @@
           ]
         },
         {
+          "name": "allowedToConnect",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
           "name": "allowedUsers",
           "parameterTypes": [
             "java.util.List"
@@ -21244,6 +22136,12 @@
           "name": "baseImage",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "checkpointRecovery",
+          "parameterTypes": [
+            "io.seqera.tower.model.DataStudioDtoCheckpointRecovery"
           ]
         },
         {
@@ -21306,6 +22204,10 @@
           "parameterTypes": []
         },
         {
+          "name": "getAllowedToConnect",
+          "parameterTypes": []
+        },
+        {
           "name": "getAllowedUsers",
           "parameterTypes": []
         },
@@ -21319,6 +22221,14 @@
         },
         {
           "name": "getBaseImage_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCheckpointRecovery",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCheckpointRecovery_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -21538,6 +22448,12 @@
           ]
         },
         {
+          "name": "setAllowedToConnect",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
           "name": "setAllowedUsers",
           "parameterTypes": [
             "java.util.List"
@@ -21557,6 +22473,18 @@
         },
         {
           "name": "setBaseImage_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setCheckpointRecovery",
+          "parameterTypes": [
+            "io.seqera.tower.model.DataStudioDtoCheckpointRecovery"
+          ]
+        },
+        {
+          "name": "setCheckpointRecovery_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
           ]
@@ -23012,6 +23940,12 @@
           ]
         },
         {
+          "name": "failOnIncompleteCheckpoint",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
           "name": "getAllowedUserIds",
           "parameterTypes": []
         },
@@ -23041,6 +23975,14 @@
         },
         {
           "name": "getDescription_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFailOnIncompleteCheckpoint",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFailOnIncompleteCheckpoint_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -23133,6 +24075,18 @@
         },
         {
           "name": "setDescription_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setFailOnIncompleteCheckpoint",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "setFailOnIncompleteCheckpoint_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
           ]
@@ -28031,6 +28985,22 @@
           "parameterTypes": []
         },
         {
+          "name": "getGlobalCacheEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCacheEnabled_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCachePath",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCachePath_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getHeadJobCpus",
           "parameterTypes": []
         },
@@ -28153,6 +29123,18 @@
         {
           "name": "getWorkDir",
           "parameterTypes": []
+        },
+        {
+          "name": "globalCacheEnabled",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "globalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
         },
         {
           "name": "hashCode",
@@ -28371,6 +29353,30 @@
         },
         {
           "name": "setFusionVersion_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setGlobalCacheEnabled",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "setGlobalCacheEnabled_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
           ]
@@ -28770,6 +29776,22 @@
           "parameterTypes": []
         },
         {
+          "name": "getGlobalCacheEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCacheEnabled_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCachePath",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCachePath_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getGpuEnabled",
           "parameterTypes": []
         },
@@ -28848,6 +29870,18 @@
         {
           "name": "getZone",
           "parameterTypes": []
+        },
+        {
+          "name": "globalCacheEnabled",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "globalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
         },
         {
           "name": "gpuEnabled",
@@ -28957,6 +29991,30 @@
         },
         {
           "name": "setFusionVersion_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setGlobalCacheEnabled",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "setGlobalCacheEnabled_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
           ]
@@ -31828,6 +32886,10 @@
           "parameterTypes": []
         },
         {
+          "name": "getGlobalCachePath",
+          "parameterTypes": []
+        },
+        {
           "name": "getHeadJobCpus",
           "parameterTypes": []
         },
@@ -31962,6 +33024,12 @@
         {
           "name": "getWorkspaceSecrets",
           "parameterTypes": []
+        },
+        {
+          "name": "globalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
         },
         {
           "name": "hashCode",
@@ -32169,6 +33237,12 @@
           "name": "setFusionVersion_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
           ]
         },
         {
@@ -33269,6 +34343,14 @@
           "parameterTypes": []
         },
         {
+          "name": "getStoreLocation",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStoreLocation_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getStoreName",
           "parameterTypes": []
         },
@@ -33361,6 +34443,18 @@
           ]
         },
         {
+          "name": "setStoreLocation",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setStoreLocation_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setStoreName",
           "parameterTypes": [
             "java.lang.String"
@@ -33382,6 +34476,12 @@
           "name": "setTopicArn_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "storeLocation",
+          "parameterTypes": [
+            "java.lang.String"
           ]
         },
         {
@@ -33502,6 +34602,14 @@
         },
         {
           "name": "getStatus_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStoreLocation",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStoreLocation_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -33695,6 +34803,18 @@
           ]
         },
         {
+          "name": "setStoreLocation",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setStoreLocation_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setStoreName",
           "parameterTypes": [
             "java.lang.String"
@@ -33752,6 +34872,12 @@
           "name": "status",
           "parameterTypes": [
             "io.seqera.tower.model.LineageWorkspaceConfigStatus"
+          ]
+        },
+        {
+          "name": "storeLocation",
+          "parameterTypes": [
+            "java.lang.String"
           ]
         },
         {
@@ -37737,6 +38863,10 @@
           "parameterTypes": []
         },
         {
+          "name": "getNextflowFeatureDefaultVersions",
+          "parameterTypes": []
+        },
+        {
           "name": "getNextflowFeatureMinVersions",
           "parameterTypes": []
         },
@@ -37755,6 +38885,12 @@
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "nextflowFeatureDefaultVersions",
+          "parameterTypes": [
+            "java.util.Map"
+          ]
         },
         {
           "name": "nextflowFeatureMinVersions",
@@ -37781,6 +38917,13 @@
           ]
         },
         {
+          "name": "putNextflowFeatureDefaultVersionsItem",
+          "parameterTypes": [
+            "java.lang.String",
+            "java.lang.String"
+          ]
+        },
+        {
           "name": "putNextflowFeatureMinVersionsItem",
           "parameterTypes": [
             "java.lang.String",
@@ -37798,6 +38941,12 @@
           "name": "setCatalogEnabled",
           "parameterTypes": [
             "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "setNextflowFeatureDefaultVersions",
+          "parameterTypes": [
+            "java.util.Map"
           ]
         },
         {
@@ -43112,6 +44261,24 @@
           "parameterTypes": []
         },
         {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "addAllowBucketsItem",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "allowBuckets",
+          "parameterTypes": [
+            "java.util.List"
+          ]
+        },
+        {
           "name": "defaultDataRetentionPolicy",
           "parameterTypes": [
             "java.lang.Boolean"
@@ -43135,6 +44302,10 @@
           "parameterTypes": [
             "java.lang.String"
           ]
+        },
+        {
+          "name": "getAllowBuckets",
+          "parameterTypes": []
         },
         {
           "name": "getCliPath",
@@ -43162,6 +44333,22 @@
         },
         {
           "name": "getFusionVersion_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCacheEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCacheEnabled_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCachePath",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCachePath_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -43205,8 +44392,32 @@
           "parameterTypes": []
         },
         {
+          "name": "getSchedConfig",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSchedEnabled",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSchedEnabled_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getUserName",
           "parameterTypes": []
+        },
+        {
+          "name": "globalCacheEnabled",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "globalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
         },
         {
           "name": "hashCode",
@@ -43273,6 +44484,18 @@
           ]
         },
         {
+          "name": "schedConfig",
+          "parameterTypes": [
+            "io.seqera.tower.model.SchedConfig"
+          ]
+        },
+        {
+          "name": "setAllowBuckets",
+          "parameterTypes": [
+            "java.util.List"
+          ]
+        },
+        {
           "name": "setDefaultDataRetentionPolicy",
           "parameterTypes": [
             "java.lang.Boolean"
@@ -43286,6 +44509,30 @@
         },
         {
           "name": "setFusionVersion_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setGlobalCacheEnabled",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "setGlobalCacheEnabled_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
           ]
@@ -43348,6 +44595,12 @@
           "name": "setRegion",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setSchedConfig",
+          "parameterTypes": [
+            "io.seqera.tower.model.SchedConfig"
           ]
         },
         {
@@ -43805,6 +45058,12 @@
           "parameterTypes": []
         },
         {
+          "name": "clientCredentials",
+          "parameterTypes": [
+            "io.seqera.tower.model.ClientCredentialsSummary"
+          ]
+        },
+        {
           "name": "createdAt",
           "parameterTypes": [
             "java.time.OffsetDateTime"
@@ -43828,6 +45087,14 @@
             "org.openapitools.jackson.nullable.JsonNullable",
             "org.openapitools.jackson.nullable.JsonNullable"
           ]
+        },
+        {
+          "name": "getClientCredentials",
+          "parameterTypes": []
+        },
+        {
+          "name": "getClientCredentials_JsonNullable",
+          "parameterTypes": []
         },
         {
           "name": "getCreatedAt",
@@ -43883,6 +45150,18 @@
           "name": "name",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setClientCredentials",
+          "parameterTypes": [
+            "io.seqera.tower.model.ClientCredentialsSummary"
+          ]
+        },
+        {
+          "name": "setClientCredentials_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -43953,6 +45232,12 @@
           ]
         },
         {
+          "name": "clientId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
           "name": "description",
           "parameterTypes": [
             "java.lang.String"
@@ -43966,6 +45251,14 @@
         },
         {
           "name": "getAuditImageType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getClientId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getClientId_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -44000,6 +45293,18 @@
           "name": "setAuditImageType",
           "parameterTypes": [
             "io.seqera.tower.model.AuditImageType"
+          ]
+        },
+        {
+          "name": "setClientId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setClientId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -44885,10 +46190,20 @@
           ]
         },
         {
+          "name": "dag",
+          "parameterTypes": [
+            "io.seqera.tower.model.WorkflowDagInput"
+          ]
+        },
+        {
           "name": "equals",
           "parameterTypes": [
             "java.lang.Object"
           ]
+        },
+        {
+          "name": "getDag",
+          "parameterTypes": []
         },
         {
           "name": "getLaunchId",
@@ -44920,6 +46235,12 @@
           "name": "processNames",
           "parameterTypes": [
             "java.util.List"
+          ]
+        },
+        {
+          "name": "setDag",
+          "parameterTypes": [
+            "io.seqera.tower.model.WorkflowDagInput"
           ]
         },
         {
@@ -46838,11 +48159,23 @@
           "parameterTypes": []
         },
         {
+          "name": "getSandboxAutoChange",
+          "parameterTypes": []
+        },
+        {
           "name": "getServiceAccountId",
           "parameterTypes": []
         },
         {
           "name": "getServiceAccountId_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStudioSandbox",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStudioSandbox_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -46877,6 +48210,12 @@
           "name": "name",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "sandboxAutoChange",
+          "parameterTypes": [
+            "java.lang.Boolean"
           ]
         },
         {
@@ -46934,6 +48273,12 @@
           ]
         },
         {
+          "name": "setSandboxAutoChange",
+          "parameterTypes": [
+            "java.lang.Boolean"
+          ]
+        },
+        {
           "name": "setServiceAccountId",
           "parameterTypes": [
             "java.lang.Long"
@@ -46941,6 +48286,18 @@
         },
         {
           "name": "setServiceAccountId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setStudioSandbox",
+          "parameterTypes": [
+            "io.seqera.tower.model.AgentStudioSandbox"
+          ]
+        },
+        {
+          "name": "setStudioSandbox_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
           ]
@@ -46961,6 +48318,12 @@
           "name": "setTemplateId_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "studioSandbox",
+          "parameterTypes": [
+            "io.seqera.tower.model.AgentStudioSandbox"
           ]
         },
         {
@@ -50854,7 +52217,7 @@
       "allDeclaredConstructors": true
     },
     {
-      "type": "io.seqera.tower.model.WorkflowDbDto",
+      "type": "io.seqera.tower.model.WorkflowListResponseDto",
       "allDeclaredFields": true,
       "allDeclaredMethods": true,
       "allDeclaredConstructors": true
@@ -51938,6 +53301,14 @@
           "parameterTypes": []
         },
         {
+          "name": "getGlobalCachePath",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCachePath_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getHeadJobCpus",
           "parameterTypes": []
         },
@@ -52140,6 +53511,12 @@
         {
           "name": "getWorkspaceSecrets_JsonNullable",
           "parameterTypes": []
+        },
+        {
+          "name": "globalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
         },
         {
           "name": "hashCode",
@@ -52369,6 +53746,18 @@
         },
         {
           "name": "setFusionVersion_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
           ]
@@ -52902,7 +54291,7 @@
       ]
     },
     {
-      "type": "io.seqera.tower.model.WorkflowMaxDbDto",
+      "type": "io.seqera.tower.model.WorkflowDescribeResponseDto",
       "allDeclaredFields": true,
       "methods": [
         {
@@ -52968,6 +54357,14 @@
         },
         {
           "name": "getFusion_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCachePath",
+          "parameterTypes": []
+        },
+        {
+          "name": "getGlobalCachePath_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -53049,6 +54446,12 @@
         {
           "name": "getWave_JsonNullable",
           "parameterTypes": []
+        },
+        {
+          "name": "globalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
         },
         {
           "name": "hashCode",
@@ -53134,6 +54537,18 @@
         },
         {
           "name": "setFusion_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setGlobalCachePath_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
           ]
@@ -54180,6 +55595,14 @@
       "type": "java.math.BigDecimal[]"
     },
     {
+      "type": "java.net.HttpURLConnection",
+      "fields": [
+        {
+          "name": "method"
+        }
+      ]
+    },
+    {
       "type": "java.net.UnknownHostException",
       "methods": [
         {
@@ -55027,6 +56450,14 @@
       ]
     },
     {
+      "type": "sun.net.www.protocol.https.HttpsURLConnectionImpl",
+      "fields": [
+        {
+          "name": "delegate"
+        }
+      ]
+    },
+    {
       "type": "sun.security.pkcs.SignerInfo[]"
     },
     {
@@ -55421,6 +56852,66 @@
           ]
         }
       ]
+    },
+    {
+      "type": "io.seqera.tower.model.ClientCredentialsStatus",
+      "allDeclaredConstructors": true,
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true
+    },
+    {
+      "type": "io.seqera.tower.model.ClientCredentialsSummary",
+      "allDeclaredConstructors": true,
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true
+    },
+    {
+      "type": "io.seqera.tower.model.DataStudioDtoCheckpointRecovery",
+      "allDeclaredConstructors": true,
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true
+    },
+    {
+      "type": "io.seqera.tower.model.DataStudioDtoIncompleteCheckpoint",
+      "allDeclaredConstructors": true,
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true
+    },
+    {
+      "type": "io.seqera.tower.model.DataStudioDtoVerifiedCheckpoint",
+      "allDeclaredConstructors": true,
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true
+    },
+    {
+      "type": "io.seqera.tower.model.StudioCheckpointStatusReason",
+      "allDeclaredConstructors": true,
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true
+    },
+    {
+      "type": "io.seqera.tower.model.WorkflowDagInput",
+      "allDeclaredConstructors": true,
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true
+    },
+    {
+      "type": "io.seqera.tower.model.WorkflowDagInputEdge",
+      "allDeclaredConstructors": true,
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true
+    },
+    {
+      "type": "io.seqera.tower.model.WorkflowDagInputVertex",
+      "allDeclaredConstructors": true,
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true
+    },
+    {
+      "type": "io.seqera.tower.model.AgentStudioSandbox",
+      "allDeclaredConstructors": true,
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true
     }
   ],
   "resources": [
