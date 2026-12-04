@@ -27,11 +27,8 @@ import picocli.CommandLine.Command;
 @Command
 public abstract class AbstractAgentsCmd extends AbstractApiCmd {
 
-    // The API caps agent pages at 100 entries
-    private static final int MAX_PAGE_SIZE = 100;
-
     protected AgentDbDto fetchAgent(AgentRefOptions.AgentRef ref, Long wspId) throws ApiException {
-        String agentId = ref.id != null ? ref.id : agentByName(ref.name, wspId).getId();
+        String agentId = ref.id != null ? ref.id : findAgentByName(ref.name, wspId).getId();
         return agentsApi().describeAgent(agentId, wspId).getAgent();
     }
 
@@ -47,14 +44,5 @@ public abstract class AbstractAgentsCmd extends AbstractApiCmd {
             throw new TowerException(String.format("Service account '%s' not found in organization '%s'", serviceAccount.name, orgName(wspId)));
         }
         return sa.getId();
-    }
-
-    private AgentDbDto agentByName(String name, Long wspId) throws ApiException {
-        for (AgentDbDto agent : agentsApi().listAgents(wspId, name, MAX_PAGE_SIZE, 0).getAgents()) {
-            if (name.equals(agent.getName())) {
-                return agent;
-            }
-        }
-        throw new TowerException(String.format("Unknown agent '%s' at %s workspace", name, workspaceRef(wspId)));
     }
 }

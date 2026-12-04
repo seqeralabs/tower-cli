@@ -17,17 +17,25 @@
 package io.seqera.tower.cli.responses.participants;
 
 import io.seqera.tower.cli.responses.Response;
+import io.seqera.tower.model.MemberBudgetError;
 import io.seqera.tower.model.ParticipantResponseDto;
 import io.seqera.tower.model.ParticipantType;
+
+import java.util.List;
+import java.util.Objects;
+
+import static io.seqera.tower.cli.utils.FormatHelper.formatEnum;
 
 public class ParticipantAdded extends Response {
 
     final public ParticipantResponseDto participant;
     final public String workspaceName;
+    final public List<MemberBudgetError> budgetErrors;
 
-    public ParticipantAdded(ParticipantResponseDto participant, String workspaceName) {
+    public ParticipantAdded(ParticipantResponseDto participant, String workspaceName, List<MemberBudgetError> budgetErrors) {
         this.participant = participant;
         this.workspaceName = workspaceName;
+        this.budgetErrors = Objects.requireNonNullElse(budgetErrors, List.of());
     }
 
     @Override
@@ -37,7 +45,12 @@ public class ParticipantAdded extends Response {
             return ansi(String.format("%n  @|yellow Team '%s' was added as participant to '%s' workspace with role '%s'|@%n", participant.getTeamName(), workspaceName, participant.getWspRole()));
         }
 
-        return ansi(String.format("%n  @|yellow User '%s' was added as participant to '%s' workspace with role '%s'|@%n", participant.getUserName(), workspaceName, participant.getWspRole()));
+        StringBuilder message = new StringBuilder(ansi(String.format("%n  @|yellow User '%s' was added as participant to '%s' workspace with role '%s'|@%n", participant.getUserName(), workspaceName, participant.getWspRole())));
+        // Platform adds the participant even when a budget cannot be set
+        for (MemberBudgetError error : budgetErrors) {
+            message.append(ansi(String.format("  @|red %s budget was not set: %s|@%n", formatEnum(error.getType()), error.getMessage())));
+        }
+        return message.toString();
     }
 
 }

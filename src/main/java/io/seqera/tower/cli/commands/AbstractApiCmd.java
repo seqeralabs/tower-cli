@@ -23,6 +23,7 @@ import io.seqera.tower.Pair;
 import io.seqera.tower.api.ActionsApi;
 import io.seqera.tower.api.AgentsApi;
 import io.seqera.tower.api.AvatarsApi;
+import io.seqera.tower.api.BudgetsApi;
 import io.seqera.tower.api.CompatibilityApi;
 import io.seqera.tower.api.ComputeEnvsApi;
 import io.seqera.tower.api.CredentialsApi;
@@ -58,6 +59,7 @@ import io.seqera.tower.cli.commands.labels.LabelsFinder;
 import io.seqera.tower.cli.commands.pipelines.versions.VersionRefOptions;
 import io.seqera.tower.cli.exceptions.ComputeEnvNotFoundException;
 import io.seqera.tower.cli.exceptions.InvalidWorkspaceParameterException;
+import io.seqera.tower.cli.exceptions.MemberNotFoundException;
 import io.seqera.tower.cli.exceptions.MissingTowerAccessTokenException;
 import io.seqera.tower.cli.exceptions.NoComputeEnvironmentException;
 import io.seqera.tower.cli.exceptions.OrganizationNotFoundException;
@@ -67,16 +69,20 @@ import io.seqera.tower.cli.exceptions.TowerException;
 import io.seqera.tower.cli.exceptions.WorkspaceNotFoundException;
 import io.seqera.tower.cli.responses.Response;
 import io.seqera.tower.cli.utils.ForwardCompatibility;
+import io.seqera.tower.cli.utils.Paginator;
 import io.seqera.tower.model.ActionQueryAttribute;
+import io.seqera.tower.model.AgentDbDto;
 import io.seqera.tower.model.ComputeEnvComputeConfig;
 import io.seqera.tower.model.ComputeEnvQueryAttribute;
 import io.seqera.tower.model.ComputeEnvResponseDto;
 import io.seqera.tower.model.Credentials;
 import io.seqera.tower.model.DataStudioQueryAttribute;
 import io.seqera.tower.model.ListComputeEnvsResponseEntry;
+import io.seqera.tower.model.ListMembersResponse;
 import io.seqera.tower.model.ListPipelineVersionsResponse;
 import io.seqera.tower.model.ListServiceAccountsResponse;
 import io.seqera.tower.model.ListWorkspacesAndOrgResponse;
+import io.seqera.tower.model.MemberDbDto;
 import io.seqera.tower.model.OrgAndWorkspaceDto;
 import io.seqera.tower.model.PipelineDbDto;
 import io.seqera.tower.model.PipelineQueryAttribute;
@@ -117,6 +123,9 @@ public abstract class AbstractApiCmd extends AbstractCmd {
 
     // Some endpoints take a body on DELETE (e.g. data-link content). The SDK suppresses Jersey's HTTP compliance
     // check, so the request is sent, but Jersey still logs a warning to stderr. Strong reference: JUL holds loggers weakly.
+    // The API caps agent pages at 100 entries
+    private static final int AGENTS_MAX_PAGE_SIZE = 100;
+
     private static final Logger JERSEY_INVOCATION_LOGGER = Logger.getLogger("org.glassfish.jersey.client.JerseyInvocation");
 
     static {
@@ -232,6 +241,10 @@ public abstract class AbstractApiCmd extends AbstractCmd {
 
     protected AvatarsApi avatarsApi() throws ApiException {
         return avatarsApi == null ? new AvatarsApi(apiClient()) : avatarsApi;
+    }
+
+    protected BudgetsApi budgetsApi() throws ApiException {
+        return new BudgetsApi(apiClient());
     }
 
     protected CompatibilityApi compatibilityApi() throws ApiException {
@@ -597,6 +610,39 @@ public abstract class AbstractApiCmd extends AbstractCmd {
                 .collect(Collectors.toList());
 
         return orgAndWorkspaceDbDtoList.stream().findFirst().orElseThrow(() -> new OrganizationNotFoundException(organizationRef));
+    }
+
+    // The list endpoints search usernames, emails and names by substring, so the lookups below page through the
+    // results and keep only an exact match. Taking the first result could pick 'aidan' for 'dan'.
+    protected MemberDbDto findOrganizationMemberByName(Long orgId, String name) throws ApiException {
+        return Paginator.findFirst(
+                (max, offset) -> orgsApi().listOrganizationMembers(orgId, max, offset, name),
+                ListMembersResponse::getMembers,
+                ListMembersResponse::getTotalSize,
+                it -> isUser(it.getUserName(), it.getEmail(), name)
+        ).orElseThrow(() -> new MemberNotFoundException(orgId, name));
+    }
+
+    protected MemberDbDto findOrganizationCollaboratorByName(Long orgId, String name) throws ApiException {
+        return Paginator.findFirst(
+                (max, offset) -> orgsApi().listOrganizationCollaborators(orgId, max, offset, name),
+                ListMembersResponse::getMembers,
+                ListMembersResponse::getTotalSize,
+                it -> isUser(it.getUserName(), it.getEmail(), name)
+        ).orElseThrow(() -> new MemberNotFoundException(orgId, name));
+    }
+
+    protected static boolean isUser(String userName, String email, String name) {
+        return name.equalsIgnoreCase(userName) || name.equalsIgnoreCase(email);
+    }
+
+    protected AgentDbDto findAgentByName(String name, Long wspId) throws ApiException {
+        for (AgentDbDto agent : agentsApi().listAgents(wspId, name, AGENTS_MAX_PAGE_SIZE, 0).getAgents()) {
+            if (name.equals(agent.getName())) {
+                return agent;
+            }
+        }
+        throw new TowerException(String.format("Unknown agent '%s' at %s workspace", name, workspaceRef(wspId)));
     }
 
     @Nullable

@@ -731,6 +731,27 @@ tw service-accounts list -o my-org
 tw service-accounts list -w my-org/my-workspace
 ```
 
+## Budgets
+
+Budgets cap the CPU hours (`CPU_HOURS`) or tokens (`TOKENS`) used in a calendar month (UTC), on an organization, a workspace, or a member or agent of a workspace. Budgets must be enabled for the organization. Run `tw budgets -h` to view the supported operations:
+
+- `list`: the budgets and usage of an organization (`-o`) and its workspaces, or of a workspace (`-w`) and its members and agents. `--month YYYY-MM` shows a past month.
+- `set` and `delete`: set or remove a budget of one type (`-t`). Add `--member <username or email>`, `--agent <name>` or `--agent-id <id>` to a workspace for a member or agent budget, and `-r` to record why in the change history.
+- `changes`: the change history, newest first.
+- `statement`: the month's statement as CSV, with both budget types.
+- `check`: whether a used-up budget would refuse your next launch in a workspace.
+
+Organization owners manage the organization and workspace budgets, and workspace owners and admins those of the workspace's members and agents. Service accounts and agents can never set or remove a budget, whatever their role.
+
+```bash
+tw budgets set -o my-org -t CPU_HOURS -a 10000 -r "Q4 compute plan"
+tw budgets set -w my-org/my-workspace --member alice@example.com -t TOKENS -a 2000000
+tw budgets list -w my-org/my-workspace --month 2026-11
+tw budgets statement -o my-org --month 2026-11 > budget-statement-2026-11.csv
+```
+
+To give a budget to a new member or collaborator when adding them to a workspace, repeat `--budget TYPE=AMOUNT`: `tw participants add -w my-org/my-workspace -n alice -t MEMBER --budget CPU_HOURS=100 --budget TOKENS=500000`. The participant is added even when a budget can't be set; the output lists each budget that wasn't.
+
 ## Organization administration
 
 These commands act on an organization (`-o`/`--organization`). Most require the organization `OWNER` role.

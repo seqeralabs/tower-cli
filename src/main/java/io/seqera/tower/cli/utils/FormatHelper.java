@@ -384,6 +384,21 @@ public class FormatHelper {
         return formatDescription(description, 2048);
     }
 
+    /**
+     * Formats free text that other users wrote, such as a budget change reason, for the terminal.
+     *
+     * @return the text without control characters, which could move the cursor or recolour the output; "" for null
+     */
+    public static String formatUntrusted(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value.codePoints()
+                .filter(c -> !Character.isISOControl(c))
+                .collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append)
+                .toString();
+    }
+
     public static String formatDescription(String description, int maxLength) {
         if (description == null) {
             return "NA";
