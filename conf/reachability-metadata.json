@@ -14635,6 +14635,30 @@
       ]
     },
     {
+      "type": "io.seqera.tower.model.BudgetAndUsage",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "io.seqera.tower.model.BudgetHolderType",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "io.seqera.tower.model.BudgetScope",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "io.seqera.tower.model.BudgetType",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
       "type": "io.seqera.tower.model.CatalogArtifact",
       "methods": [
         {
@@ -15174,6 +15198,12 @@
           "parameterTypes": []
         }
       ]
+    },
+    {
+      "type": "io.seqera.tower.model.CheckWorkspaceBudgetsResponse",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
     },
     {
       "type": "io.seqera.tower.model.CloudPriceModel",
@@ -19619,6 +19649,21 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "getSetupSnippet",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSetupSnippet_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getSetupValues",
           "parameterTypes": []
         },
@@ -19627,9 +19672,33 @@
           "parameterTypes": []
         },
         {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setSetupSnippet",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setSetupSnippet_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setSetupValues",
           "parameterTypes": [
             "java.util.List"
+          ]
+        },
+        {
+          "name": "setupSnippet",
+          "parameterTypes": [
+            "java.lang.String"
           ]
         },
         {
@@ -27512,6 +27581,12 @@
       ]
     },
     {
+      "type": "io.seqera.tower.model.DescribeAgentBudgetResponse",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
       "type": "io.seqera.tower.model.DescribeAgentResponse",
       "methods": [
         {
@@ -28709,6 +28784,12 @@
           "parameterTypes": []
         }
       ]
+    },
+    {
+      "type": "io.seqera.tower.model.ExceededBudget",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
     },
     {
       "type": "io.seqera.tower.model.Feature",
@@ -36082,6 +36163,30 @@
       ]
     },
     {
+      "type": "io.seqera.tower.model.ListBudgetChangesResponse",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "io.seqera.tower.model.ListBudgetChangesResponseBudgetChange",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "io.seqera.tower.model.ListBudgetsResponse",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "io.seqera.tower.model.ListBudgetsResponseWorkspaceBudgets",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
       "type": "io.seqera.tower.model.ListComputeEnvsResponse",
       "allDeclaredFields": true,
       "allDeclaredMethods": true,
@@ -37500,6 +37605,18 @@
       "allDeclaredConstructors": true
     },
     {
+      "type": "io.seqera.tower.model.ListUserBudgetsResponse",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "io.seqera.tower.model.ListUserBudgetsResponseUserBudget",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
       "type": "io.seqera.tower.model.ListUserRolesResponse",
       "methods": [
         {
@@ -37574,6 +37691,24 @@
     },
     {
       "type": "io.seqera.tower.model.ListWorkflowsResponseListWorkflowsElement",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "io.seqera.tower.model.ListWorkspaceBudgetsResponse",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "io.seqera.tower.model.ListWorkspaceBudgetsResponseHolderBudgets",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "io.seqera.tower.model.ListWorkspaceBudgetsResponseHoldersUsage",
       "allDeclaredFields": true,
       "allDeclaredMethods": true,
       "allDeclaredConstructors": true
@@ -39037,6 +39172,18 @@
           ]
         }
       ]
+    },
+    {
+      "type": "io.seqera.tower.model.MemberBudgetAmount",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "io.seqera.tower.model.MemberBudgetError",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
     },
     {
       "type": "io.seqera.tower.model.MemberDbDto",
@@ -44546,9 +44693,21 @@
           "parameterTypes": []
         },
         {
+          "name": "addAdditionalRegionsItem",
+          "parameterTypes": [
+            "io.seqera.tower.model.SchedConfigAdditionalRegion"
+          ]
+        },
+        {
           "name": "addMachineTypesItem",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "additionalRegions",
+          "parameterTypes": [
+            "java.util.List"
           ]
         },
         {
@@ -44587,6 +44746,14 @@
           "parameterTypes": [
             "java.lang.Boolean"
           ]
+        },
+        {
+          "name": "getAdditionalRegions",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAdditionalRegions_JsonNullable",
+          "parameterTypes": []
         },
         {
           "name": "getBackendStrategy",
@@ -44686,6 +44853,18 @@
           "name": "provisioningModel",
           "parameterTypes": [
             "io.seqera.tower.model.SchedConfig$ProvisioningModelEnum"
+          ]
+        },
+        {
+          "name": "setAdditionalRegions",
+          "parameterTypes": [
+            "java.util.List"
+          ]
+        },
+        {
+          "name": "setAdditionalRegions_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -44838,6 +45017,18 @@
           "parameterTypes": []
         }
       ]
+    },
+    {
+      "type": "io.seqera.tower.model.SchedConfigAdditionalRegion",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "io.seqera.tower.model.SchedConfigNetwork",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
     },
     {
       "type": "io.seqera.tower.model.SchedConfigPool",
@@ -49391,6 +49582,18 @@
       ]
     },
     {
+      "type": "io.seqera.tower.model.UpdateBudgetRequest",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "io.seqera.tower.model.UpdateBudgetResponse",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
       "type": "io.seqera.tower.model.UpdateComputeEnvRequest",
       "allDeclaredFields": true,
       "methods": [
@@ -52472,6 +52675,12 @@
           "parameterTypes": []
         },
         {
+          "name": "addRolesItem",
+          "parameterTypes": [
+            "io.seqera.tower.model.WorkloadIdentityRoleValidation"
+          ]
+        },
+        {
           "name": "equals",
           "parameterTypes": [
             "java.lang.Object"
@@ -52490,6 +52699,14 @@
         },
         {
           "name": "getMessage_JsonNullable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRoles",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRoles_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -52517,6 +52734,12 @@
           ]
         },
         {
+          "name": "roles",
+          "parameterTypes": [
+            "java.util.List"
+          ]
+        },
+        {
           "name": "setMessage",
           "parameterTypes": [
             "java.lang.String"
@@ -52524,6 +52747,18 @@
         },
         {
           "name": "setMessage_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
+          "name": "setRoles",
+          "parameterTypes": [
+            "java.util.List"
+          ]
+        },
+        {
+          "name": "setRoles_JsonNullable",
           "parameterTypes": [
             "org.openapitools.jackson.nullable.JsonNullable"
           ]
@@ -55915,6 +56150,18 @@
           ]
         }
       ]
+    },
+    {
+      "type": "io.seqera.tower.model.WorkloadIdentityRoleStatus",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "io.seqera.tower.model.WorkloadIdentityRoleValidation",
+      "allDeclaredFields": true,
+      "allDeclaredMethods": true,
+      "allDeclaredConstructors": true
     },
     {
       "type": "io.seqera.tower.model.Workspace",
