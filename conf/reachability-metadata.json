@@ -238,6 +238,15 @@
       ]
     },
     {
+      "type": "io.seqera.tower.cli.commands.BudgetsCmd",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
       "type": "io.seqera.tower.cli.commands.CollaboratorsCmd",
       "allDeclaredFields": true,
       "allDeclaredMethods": true,
@@ -920,6 +929,177 @@
         },
         {
           "name": "workspace"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.budgets.AbstractBudgetsCmd"
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.budgets.BudgetHolderOptions",
+      "fields": [
+        {
+          "name": "holder"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.budgets.BudgetHolderOptions$Holder",
+      "fields": [
+        {
+          "name": "member"
+        },
+        {
+          "name": "agent"
+        },
+        {
+          "name": "agentId"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.budgets.BudgetScopeOptions",
+      "fields": [
+        {
+          "name": "organization"
+        },
+        {
+          "name": "workspace"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.budgets.ChangesCmd",
+      "fields": [
+        {
+          "name": "scope"
+        },
+        {
+          "name": "type"
+        },
+        {
+          "name": "paginationOptions"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.budgets.CheckCmd",
+      "fields": [
+        {
+          "name": "workspace"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.budgets.DeleteCmd",
+      "fields": [
+        {
+          "name": "scope"
+        },
+        {
+          "name": "holder"
+        },
+        {
+          "name": "type"
+        },
+        {
+          "name": "reason"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.budgets.ListCmd",
+      "fields": [
+        {
+          "name": "scope"
+        },
+        {
+          "name": "month"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.budgets.SetCmd",
+      "fields": [
+        {
+          "name": "scope"
+        },
+        {
+          "name": "holder"
+        },
+        {
+          "name": "type"
+        },
+        {
+          "name": "amount"
+        },
+        {
+          "name": "reason"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.seqera.tower.cli.commands.budgets.StatementCmd",
+      "fields": [
+        {
+          "name": "scope"
+        },
+        {
+          "name": "month"
         }
       ],
       "methods": [
@@ -5226,6 +5406,34 @@
     },
     {
       "type": "io.seqera.tower.cli.responses.agents.AgentsList",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.budgets.BudgetChangesList",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.budgets.BudgetCheck",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.budgets.BudgetDeleted",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.budgets.BudgetSet",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.budgets.BudgetStatement",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.budgets.OrganizationBudgetsList",
+      "allDeclaredFields": true
+    },
+    {
+      "type": "io.seqera.tower.cli.responses.budgets.WorkspaceBudgetsList",
       "allDeclaredFields": true
     },
     {

@@ -23,6 +23,7 @@ import io.seqera.tower.Pair;
 import io.seqera.tower.api.ActionsApi;
 import io.seqera.tower.api.AgentsApi;
 import io.seqera.tower.api.AvatarsApi;
+import io.seqera.tower.api.BudgetsApi;
 import io.seqera.tower.api.CompatibilityApi;
 import io.seqera.tower.api.ComputeEnvsApi;
 import io.seqera.tower.api.CredentialsApi;
@@ -240,6 +241,10 @@ public abstract class AbstractApiCmd extends AbstractCmd {
 
     protected AvatarsApi avatarsApi() throws ApiException {
         return avatarsApi == null ? new AvatarsApi(apiClient()) : avatarsApi;
+    }
+
+    protected BudgetsApi budgetsApi() throws ApiException {
+        return new BudgetsApi(apiClient());
     }
 
     protected CompatibilityApi compatibilityApi() throws ApiException {
