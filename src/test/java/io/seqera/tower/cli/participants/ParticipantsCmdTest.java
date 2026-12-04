@@ -27,8 +27,11 @@ import io.seqera.tower.cli.responses.participants.ParticipantLeft;
 import io.seqera.tower.cli.responses.participants.ParticipantUpdated;
 import io.seqera.tower.cli.responses.participants.ParticipantsList;
 import io.seqera.tower.cli.utils.PaginationInfo;
+import io.seqera.tower.model.AddParticipantResponse;
+import io.seqera.tower.model.BudgetType;
 import io.seqera.tower.model.ListMembersResponse;
 import io.seqera.tower.model.ListParticipantsResponse;
+import io.seqera.tower.model.MemberBudgetError;
 import io.seqera.tower.model.MemberDbDto;
 import io.seqera.tower.model.OrgRole;
 import io.seqera.tower.model.ParticipantResponseDto;
@@ -37,6 +40,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.mockserver.client.MockServerClient;
+import org.mockserver.matchers.MatchType;
 import org.mockserver.model.MediaType;
 
 import java.util.Arrays;
@@ -633,7 +637,7 @@ class ParticipantsCmdTest extends BaseCmdTest {
                 "    \"type\": \"MEMBER\",\n" +
                 "    \"teamAvatarUrl\": null,\n" +
                 "    \"userAvatarUrl\": null\n" +
-                "  }", ParticipantResponseDto.class), "workspace1"));
+                "  }", ParticipantResponseDto.class), "workspace1", List.of()));
     }
 
     @ParameterizedTest
@@ -693,7 +697,7 @@ class ParticipantsCmdTest extends BaseCmdTest {
                 "    \"type\": \"MEMBER\",\n" +
                 "    \"teamAvatarUrl\": null,\n" +
                 "    \"userAvatarUrl\": null\n" +
-                "  }", ParticipantResponseDto.class), "workspace1"));
+                "  }", ParticipantResponseDto.class), "workspace1", List.of()));
     }
 
     @Test
@@ -804,7 +808,7 @@ class ParticipantsCmdTest extends BaseCmdTest {
 
         ExecOut out = exec(format, mock, "participants", "add", "-w", "75887156211589", "-n", "ci-bot", "-t", "MEMBER");
 
-        assertOutput(format, out, new ParticipantAdded(parseJson(participant, ParticipantResponseDto.class), "workspace1"));
+        assertOutput(format, out, new ParticipantAdded(parseJson(participant, ParticipantResponseDto.class), "workspace1", List.of()));
     }
 
     @Test
@@ -842,5 +846,42 @@ class ParticipantsCmdTest extends BaseCmdTest {
         assertEquals("", out.stdErr);
         assertEquals(new ParticipantDeleted("ci-bot", "workspace1").toString(), out.stdOut);
         assertEquals(0, out.exitCode);
+    }
+
+    @ParameterizedTest
+    @EnumSource(OutputType.class)
+    void testAddMemberWithBudgets(OutputType format, MockServerClient mock) throws JsonProcessingException {
+        mock.when(request().withMethod("GET").withPath("/user-info"), exactly(1))
+                .respond(response().withStatusCode(200).withBody(loadResource("user")).withContentType(MediaType.APPLICATION_JSON));
+        mock.when(request().withMethod("GET").withPath("/user/1264/workspaces"), exactly(1))
+                .respond(response().withStatusCode(200).withBody(loadResource("workspaces/workspaces_list")).withContentType(MediaType.APPLICATION_JSON));
+        mock.when(request().withMethod("GET").withPath("/orgs/27736513644467/members").withQueryStringParameter("search", "julio"), exactly(1))
+                .respond(response().withStatusCode(200).withBody(loadResource("members/members_list_filter")).withContentType(MediaType.APPLICATION_JSON));
+        // Platform adds the participant and reports each budget it could not set
+        String added = """
+                {"participant": {"participantId": 110330443206779, "memberId": 255080245994226, "userName": "julio",
+                                 "email": "julio@seqera.io", "orgRole": "member", "wspRole": "launch", "type": "MEMBER"},
+                 "budgetErrors": [{"type": "TOKENS", "message": "Missing permission to set member budgets"}]}
+                """;
+        mock.when(request().withMethod("PUT").withPath("/orgs/27736513644467/workspaces/75887156211589/participants/add")
+                        .withBody(json("""
+                                {"memberId": 255080245994226,
+                                 "budgets": [{"type": "CPU_HOURS", "amount": 100}, {"type": "TOKENS", "amount": 5000}]}
+                                """, MatchType.STRICT)), exactly(1))
+                .respond(response().withStatusCode(200).withBody(added).withContentType(MediaType.APPLICATION_JSON));
+
+        ExecOut out = exec(format, mock, "participants", "add", "-w", "75887156211589", "-n", "julio", "-t", "MEMBER",
+                "--budget", "CPU_HOURS=100", "--budget", "TOKENS=5000");
+
+        assertOutput(format, out, new ParticipantAdded(parseJson(added, AddParticipantResponse.class).getParticipant(), "workspace1",
+                List.of(new MemberBudgetError().type(BudgetType.TOKENS).message("Missing permission to set member budgets"))));
+    }
+
+    @Test
+    void testAddTeamWithBudgetsIsRefused(MockServerClient mock) {
+        ExecOut out = exec(mock, "participants", "add", "-w", "75887156211589", "-n", "team-a", "-t", "TEAM", "--budget", "CPU_HOURS=100");
+
+        assertEquals(errorMessage(out.app, new TowerException("Budgets can only be given to a member or collaborator, not to a team")), out.stdErr);
+        assertEquals(1, out.exitCode);
     }
 }
