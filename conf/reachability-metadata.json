@@ -6160,11 +6160,22 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getAuditImageType",
           "parameterTypes": []
         },
         {
           "name": "getLastUsed",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLastUsed_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -6174,6 +6185,12 @@
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "lastUsed",
@@ -6197,6 +6214,12 @@
           "name": "setLastUsed",
           "parameterTypes": [
             "java.time.OffsetDateTime"
+          ]
+        },
+        {
+          "name": "setLastUsed_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -9662,6 +9685,13 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getMetadata",
           "parameterTypes": []
         },
@@ -9670,12 +9700,26 @@
           "parameterTypes": []
         },
         {
+          "name": "getNewState_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getPreviousState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPreviousState_JsonNullable",
           "parameterTypes": []
         },
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "metadata",
@@ -9708,9 +9752,21 @@
           ]
         },
         {
+          "name": "setNewState_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setPreviousState",
           "parameterTypes": [
             "io.seqera.tower.model.AuditLogTargetStateNewState"
+          ]
+        },
+        {
+          "name": "setPreviousState_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -10071,6 +10127,12 @@
           ]
         },
         {
+          "name": "<init>",
+          "parameterTypes": [
+            "io.seqera.tower.model.BudgetImage"
+          ]
+        },
+        {
           "name": "access$000",
           "parameterTypes": []
         },
@@ -10096,6 +10158,10 @@
         },
         {
           "name": "getAiChatThreadImage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBudgetImage",
           "parameterTypes": []
         },
         {
@@ -10526,7 +10592,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getEmail_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getFirstName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFirstName_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -10534,7 +10608,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getIsRoot_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getLastName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLastName_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -10546,7 +10628,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getUserId_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getUserName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getUserName_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -10590,9 +10680,21 @@
           ]
         },
         {
+          "name": "setEmail_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setFirstName",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setFirstName_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -10602,9 +10704,21 @@
           ]
         },
         {
+          "name": "setIsRoot_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setLastName",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setLastName_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -10620,9 +10734,21 @@
           ]
         },
         {
+          "name": "setUserId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setUserName",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setUserName_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -10675,7 +10801,18 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getAccessTokenId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAccessTokenId_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -10683,12 +10820,26 @@
           "parameterTypes": []
         },
         {
+          "name": "getIp_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getUserAgent",
+          "parameterTypes": []
+        },
+        {
+          "name": "getUserAgent_JsonNullable",
           "parameterTypes": []
         },
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "ip",
@@ -10703,15 +10854,33 @@
           ]
         },
         {
+          "name": "setAccessTokenId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setIp",
           "parameterTypes": [
             "java.lang.String"
           ]
         },
         {
+          "name": "setIp_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setUserAgent",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setUserAgent_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -10746,7 +10915,18 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -10756,6 +10936,12 @@
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "id",
@@ -10773,6 +10959,12 @@
           "name": "setId",
           "parameterTypes": [
             "java.lang.Long"
+          ]
+        },
+        {
+          "name": "setId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -10807,7 +10999,18 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -10817,6 +11020,12 @@
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "id",
@@ -10834,6 +11043,12 @@
           "name": "setId",
           "parameterTypes": [
             "java.lang.Long"
+          ]
+        },
+        {
+          "name": "setId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -10868,7 +11083,18 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -10878,6 +11104,12 @@
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "id",
@@ -10895,6 +11127,12 @@
           "name": "setId",
           "parameterTypes": [
             "java.lang.Long"
+          ]
+        },
+        {
+          "name": "setId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -10935,6 +11173,13 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getContext",
           "parameterTypes": []
         },
@@ -10944,6 +11189,10 @@
         },
         {
           "name": "getName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getName_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -10969,6 +11218,12 @@
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "id",
@@ -11004,6 +11259,12 @@
           "name": "setName",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setName_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -14716,6 +14977,13 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "generatedAt",
           "parameterTypes": [
             "java.lang.String"
@@ -14723,6 +14991,10 @@
         },
         {
           "name": "getDefaultVersion",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDefaultVersion_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -14746,6 +15018,12 @@
           "parameterTypes": []
         },
         {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "putDeploymentVersionsItem",
           "parameterTypes": [
             "java.lang.String",
@@ -14762,6 +15040,12 @@
           "name": "setDefaultVersion",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setDefaultVersion_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -15164,6 +15448,13 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "fusionMetricsCollectionEnabled",
           "parameterTypes": [
             "java.lang.Boolean"
@@ -15182,7 +15473,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getCredentialsId_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getDescription",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDescription_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -15194,11 +15493,23 @@
           "parameterTypes": []
         },
         {
+          "name": "getLastUsed_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getManagedIdentityId",
           "parameterTypes": []
         },
         {
+          "name": "getManagedIdentityId_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getMessage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMessage_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -15214,12 +15525,26 @@
           "parameterTypes": []
         },
         {
+          "name": "getPrimary_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getStatus",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStatus_JsonNullable",
           "parameterTypes": []
         },
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "lastUsed",
@@ -15276,9 +15601,21 @@
           ]
         },
         {
+          "name": "setCredentialsId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setDescription",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setDescription_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -15294,15 +15631,33 @@
           ]
         },
         {
+          "name": "setLastUsed_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setManagedIdentityId",
           "parameterTypes": [
             "java.lang.Long"
           ]
         },
         {
+          "name": "setManagedIdentityId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setMessage",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setMessage_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -15324,9 +15679,21 @@
           ]
         },
         {
+          "name": "setPrimary_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setStatus",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setStatus_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -18957,6 +19324,13 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getAuditImageType",
           "parameterTypes": []
         },
@@ -18965,11 +19339,23 @@
           "parameterTypes": []
         },
         {
+          "name": "getBaseUrl_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getCategory",
           "parameterTypes": []
         },
         {
+          "name": "getCategory_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getDescription",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDescription_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -18981,7 +19367,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getLastUsed_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getMessage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMessage_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -18999,6 +19393,12 @@
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "keys",
@@ -19043,15 +19443,33 @@
           ]
         },
         {
+          "name": "setBaseUrl_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setCategory",
           "parameterTypes": [
             "java.lang.String"
           ]
         },
         {
+          "name": "setCategory_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setDescription",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setDescription_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -19067,9 +19485,21 @@
           ]
         },
         {
+          "name": "setLastUsed_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setMessage",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setMessage_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -32595,10 +33025,6 @@
           "parameterTypes": []
         },
         {
-          "name": "getAgentConfigId_JsonNullable",
-          "parameterTypes": []
-        },
-        {
           "name": "getInstructions",
           "parameterTypes": []
         },
@@ -32637,12 +33063,6 @@
           "name": "setAgentConfigId",
           "parameterTypes": [
             "java.lang.String"
-          ]
-        },
-        {
-          "name": "setAgentConfigId_JsonNullable",
-          "parameterTypes": [
-            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -32850,6 +33270,10 @@
           "parameterTypes": []
         },
         {
+          "name": "getCommitId_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getComputeEnv",
           "parameterTypes": []
         },
@@ -32858,7 +33282,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getConfigProfiles_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getConfigText",
+          "parameterTypes": []
+        },
+        {
+          "name": "getConfigText_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -32867,6 +33299,10 @@
         },
         {
           "name": "getEntryName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEntryName_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -32890,11 +33326,23 @@
           "parameterTypes": []
         },
         {
+          "name": "getGlobalCachePath_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getHeadJobCpus",
           "parameterTypes": []
         },
         {
+          "name": "getHeadJobCpus_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getHeadJobMemoryMb",
+          "parameterTypes": []
+        },
+        {
+          "name": "getHeadJobMemoryMb_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -32910,7 +33358,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getLaunchContainer_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getMainScript",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMainScript_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -32926,7 +33382,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getOptimizationId_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getOptimizationTargets",
+          "parameterTypes": []
+        },
+        {
+          "name": "getOptimizationTargets_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -32950,6 +33414,10 @@
           "parameterTypes": []
         },
         {
+          "name": "getParamsText_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getPipeline",
           "parameterTypes": []
         },
@@ -32958,11 +33426,23 @@
           "parameterTypes": []
         },
         {
+          "name": "getPipelineSchemaId_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getPostRunScript",
           "parameterTypes": []
         },
         {
+          "name": "getPostRunScript_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getPreRunScript",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPreRunScript_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -32978,7 +33458,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getResumeLaunchId_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getRevision",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRevision_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -32986,11 +33474,23 @@
           "parameterTypes": []
         },
         {
+          "name": "getRunName_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getSchemaName",
           "parameterTypes": []
         },
         {
+          "name": "getSchemaName_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getSessionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSessionId_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -33010,7 +33510,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getTowerConfig_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getUserSecrets",
+          "parameterTypes": []
+        },
+        {
+          "name": "getUserSecrets_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -33023,6 +33531,10 @@
         },
         {
           "name": "getWorkspaceSecrets",
+          "parameterTypes": []
+        },
+        {
+          "name": "getWorkspaceSecrets_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -33186,6 +33698,12 @@
           ]
         },
         {
+          "name": "setCommitId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setComputeEnv",
           "parameterTypes": [
             "io.seqera.tower.model.ComputeEnvComputeConfig"
@@ -33198,9 +33716,21 @@
           ]
         },
         {
+          "name": "setConfigProfiles_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setConfigText",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setConfigText_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -33213,6 +33743,12 @@
           "name": "setEntryName",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setEntryName_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -33246,15 +33782,33 @@
           ]
         },
         {
+          "name": "setGlobalCachePath_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setHeadJobCpus",
           "parameterTypes": [
             "java.lang.Integer"
           ]
         },
         {
+          "name": "setHeadJobCpus_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setHeadJobMemoryMb",
           "parameterTypes": [
             "java.lang.Integer"
+          ]
+        },
+        {
+          "name": "setHeadJobMemoryMb_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -33276,9 +33830,21 @@
           ]
         },
         {
+          "name": "setLaunchContainer_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setMainScript",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setMainScript_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -33300,9 +33866,21 @@
           ]
         },
         {
+          "name": "setOptimizationId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setOptimizationTargets",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setOptimizationTargets_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -33336,6 +33914,12 @@
           ]
         },
         {
+          "name": "setParamsText_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setPipeline",
           "parameterTypes": [
             "java.lang.String"
@@ -33348,15 +33932,33 @@
           ]
         },
         {
+          "name": "setPipelineSchemaId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setPostRunScript",
           "parameterTypes": [
             "java.lang.String"
           ]
         },
         {
+          "name": "setPostRunScript_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setPreRunScript",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setPreRunScript_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -33378,9 +33980,21 @@
           ]
         },
         {
+          "name": "setResumeLaunchId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setRevision",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRevision_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -33390,15 +34004,33 @@
           ]
         },
         {
+          "name": "setRunName_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setSchemaName",
           "parameterTypes": [
             "java.lang.String"
           ]
         },
         {
+          "name": "setSchemaName_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setSessionId",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setSessionId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -33426,9 +34058,21 @@
           ]
         },
         {
+          "name": "setTowerConfig_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setUserSecrets",
           "parameterTypes": [
             "java.util.List"
+          ]
+        },
+        {
+          "name": "setUserSecrets_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -33447,6 +34091,12 @@
           "name": "setWorkspaceSecrets",
           "parameterTypes": [
             "java.util.List"
+          ]
+        },
+        {
+          "name": "setWorkspaceSecrets_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -35367,6 +36017,13 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getAuditLogs",
           "parameterTypes": []
         },
@@ -35375,8 +36032,18 @@
           "parameterTypes": []
         },
         {
+          "name": "getNextPageToken_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "nextPageToken",
@@ -35394,6 +36061,12 @@
           "name": "setNextPageToken",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setNextPageToken_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -37415,6 +38088,13 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "exitCode",
           "parameterTypes": [
             "java.lang.Integer"
@@ -37429,7 +38109,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getEndTime_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getExitCode",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExitCode_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -37441,7 +38129,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getStartTime_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getStderr",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStderr_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -37449,8 +38145,18 @@
           "parameterTypes": []
         },
         {
+          "name": "getStdout_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "name",
@@ -37471,9 +38177,21 @@
           ]
         },
         {
+          "name": "setEndTime_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setExitCode",
           "parameterTypes": [
             "java.lang.Integer"
+          ]
+        },
+        {
+          "name": "setExitCode_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -37489,15 +38207,33 @@
           ]
         },
         {
+          "name": "setStartTime_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setStderr",
           "parameterTypes": [
             "java.lang.String"
           ]
         },
         {
+          "name": "setStderr_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setStdout",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setStdout_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -37599,6 +38335,10 @@
           "parameterTypes": []
         },
         {
+          "name": "getForwardToken_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getMessage",
           "parameterTypes": []
         },
@@ -37612,6 +38352,10 @@
         },
         {
           "name": "getRewindToken",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRewindToken_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -37671,6 +38415,12 @@
           ]
         },
         {
+          "name": "setForwardToken_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setMessage",
           "parameterTypes": [
             "java.lang.String"
@@ -37692,6 +38442,12 @@
           "name": "setRewindToken",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRewindToken_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -38699,6 +39455,13 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getDefault",
           "parameterTypes": []
         },
@@ -38711,12 +39474,22 @@
           "parameterTypes": []
         },
         {
+          "name": "getImageDind_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getVersion",
           "parameterTypes": []
         },
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "image",
@@ -38746,6 +39519,12 @@
           "name": "setImageDind",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setImageDind_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -39498,7 +40277,18 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getMaxCustomRolesPerOrg",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxCustomRolesPerOrg_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -39506,7 +40296,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getMaxDataStudiosRunning_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getMaxDatasetsPerWorkspace",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxDatasetsPerWorkspace_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -39514,7 +40312,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getMaxFusionThroughputBytes_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getMaxLabelsPerWorkspace",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxLabelsPerWorkspace_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -39522,7 +40328,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getMaxMembers_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getMaxParticipantsPerWorkspace",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxParticipantsPerWorkspace_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -39530,7 +40344,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getMaxPipelinesPerWorkspace_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getMaxRunHistory",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxRunHistory_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -39538,7 +40360,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getMaxRuns_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getMaxSeqeraComputeComputeEnvs",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxSeqeraComputeComputeEnvs_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -39546,7 +40376,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getMaxTeams_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getMaxVersionsPerDataset",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxVersionsPerDataset_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -39554,8 +40392,18 @@
           "parameterTypes": []
         },
         {
+          "name": "getMaxWorkspaces_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "maxCustomRolesPerOrg",
@@ -39720,6 +40568,12 @@
           ]
         },
         {
+          "name": "setMaxCustomRolesPerOrg_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setMaxDataStudiosRunning",
           "parameterTypes": [
             "java.lang.Integer"
@@ -39732,6 +40586,12 @@
           ]
         },
         {
+          "name": "setMaxDataStudiosRunning_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setMaxDatasetsPerWorkspace",
           "parameterTypes": [
             "java.lang.Integer"
@@ -39741,6 +40601,12 @@
           "name": "setMaxDatasetsPerWorkspace",
           "parameterTypes": [
             "java.lang.Long"
+          ]
+        },
+        {
+          "name": "setMaxDatasetsPerWorkspace_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -39750,6 +40616,12 @@
           ]
         },
         {
+          "name": "setMaxFusionThroughputBytes_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setMaxLabelsPerWorkspace",
           "parameterTypes": [
             "java.lang.Integer"
@@ -39759,6 +40631,12 @@
           "name": "setMaxLabelsPerWorkspace",
           "parameterTypes": [
             "java.lang.Long"
+          ]
+        },
+        {
+          "name": "setMaxLabelsPerWorkspace_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -39774,6 +40652,12 @@
           ]
         },
         {
+          "name": "setMaxMembers_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setMaxParticipantsPerWorkspace",
           "parameterTypes": [
             "java.lang.Integer"
@@ -39783,6 +40667,12 @@
           "name": "setMaxParticipantsPerWorkspace",
           "parameterTypes": [
             "java.lang.Long"
+          ]
+        },
+        {
+          "name": "setMaxParticipantsPerWorkspace_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -39798,6 +40688,12 @@
           ]
         },
         {
+          "name": "setMaxPipelinesPerWorkspace_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setMaxRunHistory",
           "parameterTypes": [
             "java.lang.Integer"
@@ -39807,6 +40703,12 @@
           "name": "setMaxRunHistory",
           "parameterTypes": [
             "java.lang.Long"
+          ]
+        },
+        {
+          "name": "setMaxRunHistory_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -39822,6 +40724,12 @@
           ]
         },
         {
+          "name": "setMaxRuns_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setMaxSeqeraComputeComputeEnvs",
           "parameterTypes": [
             "java.lang.Integer"
@@ -39831,6 +40739,12 @@
           "name": "setMaxSeqeraComputeComputeEnvs",
           "parameterTypes": [
             "java.lang.Long"
+          ]
+        },
+        {
+          "name": "setMaxSeqeraComputeComputeEnvs_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -39846,6 +40760,12 @@
           ]
         },
         {
+          "name": "setMaxTeams_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setMaxVersionsPerDataset",
           "parameterTypes": [
             "java.lang.Integer"
@@ -39858,6 +40778,12 @@
           ]
         },
         {
+          "name": "setMaxVersionsPerDataset_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setMaxWorkspaces",
           "parameterTypes": [
             "java.lang.Integer"
@@ -39867,6 +40793,12 @@
           "name": "setMaxWorkspaces",
           "parameterTypes": [
             "java.lang.Long"
+          ]
+        },
+        {
+          "name": "setMaxWorkspaces_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -40793,12 +41725,6 @@
           ]
         },
         {
-          "name": "diagramImage",
-          "parameterTypes": [
-            "java.lang.String"
-          ]
-        },
-        {
           "name": "equals",
           "parameterTypes": [
             "java.lang.Object"
@@ -40825,14 +41751,6 @@
         },
         {
           "name": "getConfigFiles",
-          "parameterTypes": []
-        },
-        {
-          "name": "getDiagramImage",
-          "parameterTypes": []
-        },
-        {
-          "name": "getDiagramImage_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -40953,18 +41871,6 @@
           "name": "setConfigFiles",
           "parameterTypes": [
             "java.util.List"
-          ]
-        },
-        {
-          "name": "setDiagramImage",
-          "parameterTypes": [
-            "java.lang.String"
-          ]
-        },
-        {
-          "name": "setDiagramImage_JsonNullable",
-          "parameterTypes": [
-            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -41571,7 +42477,18 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getParams",
+          "parameterTypes": []
+        },
+        {
+          "name": "getParams_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -41581,6 +42498,12 @@
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "params",
@@ -41598,6 +42521,12 @@
           "name": "setParams",
           "parameterTypes": [
             "java.lang.String"
+          ]
+        },
+        {
+          "name": "setParams_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -41753,11 +42682,22 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getAuditImageType",
           "parameterTypes": []
         },
         {
           "name": "getLastUsed",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLastUsed_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -41771,6 +42711,12 @@
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "lastUsed",
@@ -41800,6 +42746,12 @@
           "name": "setLastUsed",
           "parameterTypes": [
             "java.time.OffsetDateTime"
+          ]
+        },
+        {
+          "name": "setLastUsed_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -43161,6 +44113,10 @@
           "parameterTypes": []
         },
         {
+          "name": "getRequest_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getRunId",
           "parameterTypes": []
         },
@@ -43226,6 +44182,12 @@
           "name": "setRequest",
           "parameterTypes": [
             "io.seqera.tower.model.RunRequest"
+          ]
+        },
+        {
+          "name": "setRequest_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -43980,6 +44942,13 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getAuditImageType",
           "parameterTypes": []
         },
@@ -43992,7 +44961,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getLastUsed_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getRevokedAt",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRevokedAt_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -44002,6 +44979,12 @@
         {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "lastUsed",
@@ -44034,9 +45017,21 @@
           ]
         },
         {
+          "name": "setLastUsed_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setRevokedAt",
           "parameterTypes": [
             "java.time.OffsetDateTime"
+          ]
+        },
+        {
+          "name": "setRevokedAt_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -50893,6 +51888,13 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getAuditImageType",
           "parameterTypes": []
         },
@@ -50905,8 +51907,18 @@
           "parameterTypes": []
         },
         {
+          "name": "getLastUsed_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "keyHash",
@@ -50936,6 +51948,12 @@
           "name": "setLastUsed",
           "parameterTypes": [
             "java.time.OffsetDateTime"
+          ]
+        },
+        {
+          "name": "setLastUsed_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -51064,6 +52082,13 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getRole",
           "parameterTypes": []
         },
@@ -51076,7 +52101,15 @@
           "parameterTypes": []
         },
         {
+          "name": "getSourceTeamId_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "getSourceTeamName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSourceTeamName_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -51084,8 +52117,18 @@
           "parameterTypes": []
         },
         {
+          "name": "getSourceTeamType_JsonNullable",
+          "parameterTypes": []
+        },
+        {
           "name": "hashCode",
           "parameterTypes": []
+        },
+        {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
         },
         {
           "name": "role",
@@ -51118,15 +52161,33 @@
           ]
         },
         {
+          "name": "setSourceTeamId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setSourceTeamName",
           "parameterTypes": [
             "java.lang.String"
           ]
         },
         {
+          "name": "setSourceTeamName_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "setSourceTeamType",
           "parameterTypes": [
             "io.seqera.tower.model.TeamType"
+          ]
+        },
+        {
+          "name": "setSourceTeamType_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -51185,7 +52246,18 @@
           ]
         },
         {
+          "name": "equalsNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable",
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "getParticipantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getParticipantId_JsonNullable",
           "parameterTypes": []
         },
         {
@@ -51209,6 +52281,12 @@
           "parameterTypes": []
         },
         {
+          "name": "hashCodeNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
+          ]
+        },
+        {
           "name": "participantId",
           "parameterTypes": [
             "java.lang.Long"
@@ -51230,6 +52308,12 @@
           "name": "setParticipantId",
           "parameterTypes": [
             "java.lang.Long"
+          ]
+        },
+        {
+          "name": "setParticipantId_JsonNullable",
+          "parameterTypes": [
+            "org.openapitools.jackson.nullable.JsonNullable"
           ]
         },
         {
@@ -52254,6 +53338,12 @@
           ]
         },
         {
+          "name": "endedByTask",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
           "name": "equals",
           "parameterTypes": [
             "java.lang.Object"
@@ -52273,6 +53363,10 @@
         },
         {
           "name": "getEmpty",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEndedByTask",
           "parameterTypes": []
         },
         {
@@ -52361,6 +53455,12 @@
           "name": "setEmpty",
           "parameterTypes": [
             "java.lang.Boolean"
+          ]
+        },
+        {
+          "name": "setEndedByTask",
+          "parameterTypes": [
+            "java.lang.String"
           ]
         },
         {
