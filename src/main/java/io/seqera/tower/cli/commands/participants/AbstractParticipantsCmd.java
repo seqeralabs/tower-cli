@@ -18,14 +18,11 @@ package io.seqera.tower.cli.commands.participants;
 
 import io.seqera.tower.ApiException;
 import io.seqera.tower.cli.commands.AbstractApiCmd;
-import io.seqera.tower.cli.exceptions.MemberNotFoundException;
 import io.seqera.tower.cli.exceptions.ParticipantNotFoundException;
 import io.seqera.tower.cli.exceptions.TeamNotFoundException;
 import io.seqera.tower.cli.utils.Paginator;
-import io.seqera.tower.model.ListMembersResponse;
 import io.seqera.tower.model.ListParticipantsResponse;
 import io.seqera.tower.model.ListTeamResponse;
-import io.seqera.tower.model.MemberDbDto;   
 import io.seqera.tower.model.ParticipantResponseDto;
 import io.seqera.tower.model.ParticipantType;
 import io.seqera.tower.model.TeamDbDto;
@@ -39,26 +36,8 @@ public class AbstractParticipantsCmd extends AbstractApiCmd {
     public AbstractParticipantsCmd() {
     }
 
-    // The list endpoints search usernames, emails, names and team names by substring, so every lookup below
-    // pages through the results and keeps only an exact match. Taking the first result could pick 'aidan' for 'dan'.
-    protected MemberDbDto findOrganizationMemberByName(Long orgId, String name) throws ApiException {
-        return Paginator.findFirst(
-                (max, offset) -> orgsApi().listOrganizationMembers(orgId, max, offset, name),
-                ListMembersResponse::getMembers,
-                ListMembersResponse::getTotalSize,
-                it -> isUser(it.getUserName(), it.getEmail(), name)
-        ).orElseThrow(() -> new MemberNotFoundException(orgId, name));
-    }
-
-    protected MemberDbDto findOrganizationCollaboratorByName(Long orgId, String name) throws ApiException {
-        return Paginator.findFirst(
-                (max, offset) -> orgsApi().listOrganizationCollaborators(orgId, max, offset, name),
-                ListMembersResponse::getMembers,
-                ListMembersResponse::getTotalSize,
-                it -> isUser(it.getUserName(), it.getEmail(), name)
-        ).orElseThrow(() -> new MemberNotFoundException(orgId, name));
-    }
-
+    // The list endpoints search names by substring, so the lookups below page through the results and keep only
+    // an exact match, like the member lookups of AbstractApiCmd.
     protected TeamDbDto findOrganizationTeamByName(Long orgId, String name) throws ApiException {
         return Paginator.findFirst(
                 (max, offset) -> teamsApi().listOrganizationTeams(orgId, max, offset, name),
@@ -75,10 +54,6 @@ public class AbstractParticipantsCmd extends AbstractApiCmd {
                 ListParticipantsResponse::getTotalSize,
                 it -> it.getType() == type && (Objects.equals(it.getTeamName(), name) || isUser(it.getUserName(), it.getEmail(), name))
         ).orElseThrow(() -> new ParticipantNotFoundException(workspaceId, name));
-    }
-
-    private static boolean isUser(String userName, String email, String name) {
-        return name.equalsIgnoreCase(userName) || name.equalsIgnoreCase(email);
     }
 
     protected void deleteParticipantByNameAndType(Long wspId, String participantName, ParticipantType type) throws ParticipantNotFoundException, ApiException {
