@@ -19,7 +19,6 @@ package io.seqera.tower.cli.commands.agents;
 
 import io.seqera.tower.ApiException;
 import io.seqera.tower.cli.commands.global.WorkspaceRequiredOptions;
-import io.seqera.tower.cli.exceptions.TowerException;
 import io.seqera.tower.cli.responses.Response;
 import io.seqera.tower.cli.responses.agents.AgentLaunched;
 import io.seqera.tower.model.AgentDbDto;
@@ -33,15 +32,15 @@ import java.io.IOException;
 
 @Command(
         name = "launch",
-        description = "Launch a background agent run. Specify a configured agent (--id or --name), instructions, or both. Given instructions override the agent's own; without an agent, the run acts as the current user."
+        description = "Launch a background run of a configured agent (--id or --name). The run acts as the agent's service account. Given instructions override the agent's own for this run."
 )
 public class LaunchCmd extends AbstractAgentsCmd {
 
     @Mixin
     public WorkspaceRequiredOptions workspace;
 
-    @ArgGroup
-    public AgentRefOptions.AgentRef agentRef;
+    @Mixin
+    public AgentRefOptions ref;
 
     @ArgGroup
     public AgentInstructionsOptions instructions;
@@ -49,18 +48,10 @@ public class LaunchCmd extends AbstractAgentsCmd {
     @Override
     protected Response exec() throws ApiException, IOException {
         Long wspId = workspaceId(workspace.workspace);
-        LaunchAgentRequest request = new LaunchAgentRequest();
-
-        if (agentRef != null) {
-            AgentDbDto agent = fetchAgent(agentRef, wspId);
-            request.agentConfigId(agent.getId()).instructions(agent.getAgentInstructions());
-        }
-        if (instructions != null) {
-            request.instructions(instructions.read());
-        }
-        if (request.getInstructions() == null) {
-            throw new TowerException("Specify an agent to launch (--id or --name) or the instructions to run (--instructions or --instructions-file)");
-        }
+        AgentDbDto agent = fetchAgent(ref.agent, wspId);
+        LaunchAgentRequest request = new LaunchAgentRequest()
+                .agentConfigId(agent.getId())
+                .instructions(instructions != null ? instructions.read() : agent.getAgentInstructions());
 
         LaunchAgentResponse response = agentsApi().launchAgent(request, wspId);
         return new AgentLaunched(workspaceRef(wspId), response.getAgentRunId(), response.getStatus());

@@ -308,22 +308,23 @@ class AgentsCmdTest extends BaseCmdTest {
 
     @ParameterizedTest
     @EnumSource(OutputType.class)
-    void testLaunchAdHocInstructions(OutputType format, MockServerClient mock) {
+    void testLaunchOverridingInstructions(OutputType format, MockServerClient mock) {
+        mockFindByName(mock);
+        mockDescribe(mock);
         mock.when(request().withMethod("POST").withPath("/agents/launch").withQueryStringParameter("workspaceId", WSP_ID)
-                        .withBody(json("{\"instructions\":\"Summarize last week runs\"}", MatchType.STRICT)), exactly(1))
+                        .withBody(json("{\"agentConfigId\":\"agt_1\",\"instructions\":\"Summarize last week runs\"}", MatchType.STRICT)), exactly(1))
                 .respond(response().withStatusCode(200).withBody("{\"agentRunId\":\"run_2\",\"status\":\"pending\"}").withContentType(MediaType.APPLICATION_JSON));
 
-        ExecOut out = exec(format, mock, "agents", "launch", "-w", WSP_ID, "--instructions", "Summarize last week runs");
+        ExecOut out = exec(format, mock, "agents", "launch", "-w", WSP_ID, "-n", "fix-failed-runs", "--instructions", "Summarize last week runs");
 
         assertOutput(format, out, new AgentLaunched(WSP_REF, "run_2", "pending"));
     }
 
     @Test
-    void testLaunchWithoutAgentOrInstructions(MockServerClient mock) {
-        ExecOut out = exec(mock, "agents", "launch", "-w", WSP_ID);
+    void testLaunchWithoutAgent(MockServerClient mock) {
+        ExecOut out = exec(mock, "agents", "launch", "-w", WSP_ID, "--instructions", "Summarize last week runs");
 
-        assertEquals(errorMessage(out.app, new TowerException("Specify an agent to launch (--id or --name) or the instructions to run (--instructions or --instructions-file)")), out.stdErr);
-        assertEquals(1, out.exitCode);
+        assertEquals(2, out.exitCode);
     }
 
     @ParameterizedTest
