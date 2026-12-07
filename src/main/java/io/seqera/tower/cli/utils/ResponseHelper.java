@@ -17,6 +17,7 @@
 package io.seqera.tower.cli.utils;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.io.JsonEOFException;
 import io.seqera.tower.ApiException;
 import io.seqera.tower.cli.Tower;
 import io.seqera.tower.cli.commands.enums.OutputType;
@@ -113,6 +114,12 @@ public class ResponseHelper {
         }
 
         if (e instanceof ProcessingException) {
+            // The response arrived but could not be read: show why, it is not a connection problem.
+            // A response cut off mid-body (JsonEOFException) still is one, so it keeps the hint below.
+            if (e.getCause() instanceof JsonProcessingException && !(e.getCause() instanceof JsonEOFException)) {
+                print(err, "Cannot read the server response: " + e.getCause().getMessage());
+                return;
+            }
             print(err, e.getMessage());
             print(err, "Connection error. Check the connection using the command 'tw info'.");
             return;
