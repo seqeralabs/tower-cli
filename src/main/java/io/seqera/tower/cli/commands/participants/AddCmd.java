@@ -54,7 +54,7 @@ public class AddCmd extends AbstractParticipantsCmd {
     @CommandLine.Option(names = {"--overwrite"}, description = "Overwrite the participant if it already exists.", defaultValue = "false")
     public Boolean overwrite;
 
-    @CommandLine.Option(names = {"--budget"}, paramLabel = "TYPE=AMOUNT", description = "Monthly budget to give a new member or collaborator, in whole CPU hours or tokens, e.g. CPU_HOURS=100. Repeat for each budget type. Needs permission to set member budgets in the workspace.")
+    @CommandLine.Option(names = {"--budget"}, paramLabel = "TYPE=AMOUNT", description = "Monthly budget to give a new member or collaborator, in whole CPU hours or tokens, e.g. CPU_HOURS=100. Repeat for each budget type. Needs permission to set member budgets in the workspace, and Platform API 1.282.0 or later.")
     public Map<BudgetType, Long> budgets;
 
     @Override
