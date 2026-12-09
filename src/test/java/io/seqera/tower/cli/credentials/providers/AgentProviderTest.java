@@ -92,7 +92,34 @@ class AgentProviderTest extends BaseCmdTest {
                         .withPath("/credentials/1cz5A8cuBkB5iJliCwJCFJ"),
                 exactly(1)
         ).respond(
-                response().withStatusCode(200).withBody("{\"credentials\":{\"id\":\"1cz5A8cuBkB5iJliCwJCFJ\",\"name\":\"agent_test\",\"provider\":\"tw-agent\"}}").withContentType(MediaType.APPLICATION_JSON)
+                response().withStatusCode(200).withBody("{\"credentials\":{\"id\":\"1cz5A8cuBkB5iJliCwJCFJ\",\"name\":\"agent_test\",\"provider\":\"tw-agent\",\"keys\":{\"discriminator\":\"tw-agent\",\"connectionId\":\"old_connection_id\",\"workDir\":\"/work\",\"shared\":true}}}").withContentType(MediaType.APPLICATION_JSON)
+        );
+
+        mock.when(
+                request()
+                        .withMethod("PUT")
+                        .withPath("/credentials/1cz5A8cuBkB5iJliCwJCFJ")
+                        .withBody(json("{\"credentials\":{\"keys\":{\"connectionId\":\"connection_id\",\"workDir\":\"/work\",\"shared\":true},\"id\":\"1cz5A8cuBkB5iJliCwJCFJ\",\"name\":\"agent_test\",\"provider\":\"tw-agent\"}}")),
+                exactly(1)
+        ).respond(
+                response().withStatusCode(204)
+        );
+
+        ExecOut out = exec(format, mock, "credentials", "update", "agent", "-i", "1cz5A8cuBkB5iJliCwJCFJ", "--connection-id", "connection_id", "--work-dir", "/work");
+        assertOutput(format, out, new CredentialsUpdated("TW_AGENT", "agent_test", USER_WORKSPACE_NAME));
+    }
+
+    @ParameterizedTest
+    @EnumSource(OutputType.class)
+    void testUpdateNotShared(OutputType format, MockServerClient mock) {
+
+        mock.when(
+                request()
+                        .withMethod("GET")
+                        .withPath("/credentials/1cz5A8cuBkB5iJliCwJCFJ"),
+                exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody("{\"credentials\":{\"id\":\"1cz5A8cuBkB5iJliCwJCFJ\",\"name\":\"agent_test\",\"provider\":\"tw-agent\",\"keys\":{\"discriminator\":\"tw-agent\",\"connectionId\":\"old_connection_id\",\"workDir\":\"/work\"}}}").withContentType(MediaType.APPLICATION_JSON)
         );
 
         mock.when(
@@ -110,6 +137,33 @@ class AgentProviderTest extends BaseCmdTest {
 
         String body = mock.retrieveRecordedRequests(request().withMethod("PUT").withPath("/credentials/1cz5A8cuBkB5iJliCwJCFJ"))[0].getBodyAsString();
         assertFalse(body.contains("shared"), body);
+    }
+
+    @ParameterizedTest
+    @EnumSource(OutputType.class)
+    void testUpdateNoShared(OutputType format, MockServerClient mock) {
+
+        mock.when(
+                request()
+                        .withMethod("GET")
+                        .withPath("/credentials/1cz5A8cuBkB5iJliCwJCFJ"),
+                exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody("{\"credentials\":{\"id\":\"1cz5A8cuBkB5iJliCwJCFJ\",\"name\":\"agent_test\",\"provider\":\"tw-agent\",\"keys\":{\"discriminator\":\"tw-agent\",\"connectionId\":\"old_connection_id\",\"workDir\":\"/work\",\"shared\":true}}}").withContentType(MediaType.APPLICATION_JSON)
+        );
+
+        mock.when(
+                request()
+                        .withMethod("PUT")
+                        .withPath("/credentials/1cz5A8cuBkB5iJliCwJCFJ")
+                        .withBody(json("{\"credentials\":{\"keys\":{\"connectionId\":\"connection_id\",\"workDir\":\"/work\",\"shared\":false},\"id\":\"1cz5A8cuBkB5iJliCwJCFJ\",\"name\":\"agent_test\",\"provider\":\"tw-agent\"}}")),
+                exactly(1)
+        ).respond(
+                response().withStatusCode(204)
+        );
+
+        ExecOut out = exec(format, mock, "credentials", "update", "agent", "-i", "1cz5A8cuBkB5iJliCwJCFJ", "--connection-id", "connection_id", "--work-dir", "/work", "--no-shared");
+        assertOutput(format, out, new CredentialsUpdated("TW_AGENT", "agent_test", USER_WORKSPACE_NAME));
     }
 
     @ParameterizedTest
