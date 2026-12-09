@@ -39,7 +39,7 @@ public class DeleteCmd extends AbstractBudgetsCmd {
     @Option(names = {"-t", "--type"}, description = TYPE_DESCRIPTION, required = true)
     public BudgetType type;
 
-    @Option(names = {"-r", "--reason"}, description = REASON_DESCRIPTION)
+    @Option(names = {"-r", "--reason"}, description = "Why the budget is removed, kept in the budget change history (at most 1000 characters).")
     public String reason;
 
     @Override
