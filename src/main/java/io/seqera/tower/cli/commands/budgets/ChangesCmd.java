@@ -29,7 +29,7 @@ import picocli.CommandLine.Option;
 
 @Command(
         name = "changes",
-        description = "List the changes to the budgets of an organization and its workspaces, or of a workspace and its members and agents, newest first"
+        description = "List the changes to the budgets of an organization and its workspaces, or of a workspace and its members and agents, newest first. The table cuts long reasons: -o json shows them in full."
 )
 public class ChangesCmd extends AbstractBudgetsCmd {
 

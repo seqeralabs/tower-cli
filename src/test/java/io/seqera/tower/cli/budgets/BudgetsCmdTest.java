@@ -32,6 +32,7 @@ import io.seqera.tower.cli.utils.PaginationInfo;
 import io.seqera.tower.model.BudgetType;
 import io.seqera.tower.model.CheckWorkspaceBudgetsResponse;
 import io.seqera.tower.model.ListBudgetChangesResponse;
+import io.seqera.tower.model.ListBudgetChangesResponseBudgetChange;
 import io.seqera.tower.model.ListBudgetsResponse;
 import io.seqera.tower.model.ListWorkspaceBudgetsResponse;
 import io.seqera.tower.model.UpdateBudgetResponse;
@@ -43,9 +44,12 @@ import org.mockserver.client.MockServerClient;
 import org.mockserver.matchers.MatchType;
 import org.mockserver.model.MediaType;
 
+import java.util.List;
+
 import static io.seqera.tower.cli.utils.JsonHelper.parseJson;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockserver.matchers.Times.exactly;
 import static org.mockserver.model.HttpRequest.request;
 import static org.mockserver.model.HttpResponse.response;
@@ -364,6 +368,21 @@ class BudgetsCmdTest extends BaseCmdTest {
                 parseJson(changes, ListBudgetChangesResponse.class).getChanges(), PaginationInfo.from(null, 10, 2, 12L)));
         // The reason is written by another user: no control character may reach the terminal
         assertFalse(out.stdOut.contains("\u001b[2J"));
+    }
+
+    @Test
+    void testChangesTableCutsLongReasons() {
+        String reason = "x".repeat(1000);
+        ListBudgetChangesResponseBudgetChange change = new ListBudgetChangesResponseBudgetChange()
+                .action("UPDATED").type(BudgetType.CPU_HOURS).newAmount(50L).actorUserName("jordi").reason(reason);
+        BudgetChangesList changes = new BudgetChangesList("organization 'organization1'", List.of(change), null);
+
+        String table = changes.toString();
+
+        assertTrue(table.contains("x".repeat(60) + "..."), table);
+        assertFalse(table.contains("x".repeat(61)), table);
+        // JSON output keeps the reason in full
+        assertEquals(reason, changes.changes.get(0).getReason());
     }
 
     @ParameterizedTest
