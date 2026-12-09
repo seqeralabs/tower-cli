@@ -45,7 +45,7 @@ public class SetCmd extends AbstractBudgetsCmd {
     @Option(names = {"-a", "--amount"}, description = "Monthly budget in whole CPU hours or tokens, per calendar month (UTC).", required = true)
     public Long amount;
 
-    @Option(names = {"-r", "--reason"}, description = REASON_DESCRIPTION)
+    @Option(names = {"-r", "--reason"}, description = "Why the budget changes, kept in the budget change history (at most 1000 characters). Recorded only when the amount changes.")
     public String reason;
 
     @Override

@@ -36,7 +36,6 @@ public abstract class AbstractBudgetsCmd extends AbstractApiCmd {
 
     static final String TYPE_DESCRIPTION = "Budget type: ${COMPLETION-CANDIDATES}.";
     static final String MONTH_DESCRIPTION = "Calendar month (UTC) as YYYY-MM (default: the current month).";
-    static final String REASON_DESCRIPTION = "Why the budget changes, kept in the budget change history (at most 1000 characters).";
 
     protected BudgetTarget target(BudgetScopeOptions scope) throws ApiException {
         if (scope.organization == null) {
