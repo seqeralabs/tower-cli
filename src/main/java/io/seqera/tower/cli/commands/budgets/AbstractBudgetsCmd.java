@@ -32,6 +32,8 @@ import java.time.format.DateTimeParseException;
 @Command
 public abstract class AbstractBudgetsCmd extends AbstractApiCmd {
 
+    private static final int HTTP_FORBIDDEN = 403;
+
     static final String TYPE_DESCRIPTION = "Budget type: ${COMPLETION-CANDIDATES}.";
     static final String MONTH_DESCRIPTION = "Calendar month (UTC) as YYYY-MM (default: the current month).";
     static final String REASON_DESCRIPTION = "Why the budget changes, kept in the budget change history (at most 1000 characters).";
@@ -59,6 +61,9 @@ public abstract class AbstractBudgetsCmd extends AbstractApiCmd {
         if (holder.member != null) {
             MemberDbDto member = findMemberOrCollaborator(workspace.orgId(), holder.member);
             return workspace.member(member.getUserId(), member.getUserName());
+        }
+        if (holder.memberId != null) {
+            return workspace.member(holder.memberId, String.valueOf(holder.memberId));
         }
         if (holder.agent != null) {
             AgentDbDto agent = findAgentByName(holder.agent, workspace.workspaceId());
@@ -88,8 +93,21 @@ public abstract class AbstractBudgetsCmd extends AbstractApiCmd {
         }
     }
 
-    // Platform takes any user with access to the workspace, which includes collaborators
+    // Only organization owners may list the organization members and collaborators, while workspace owners and admins
+    // may set member budgets too: tell them how to name the member without that list
     private MemberDbDto findMemberOrCollaborator(Long orgId, String name) throws ApiException {
+        try {
+            return findOrganizationMemberOrCollaborator(orgId, name);
+        } catch (ApiException e) {
+            if (e.getCode() != HTTP_FORBIDDEN) {
+                throw e;
+            }
+            throw new TowerException(String.format("Looking up member '%s' by name needs the organization owner role: give their user ID with --member-id instead", name));
+        }
+    }
+
+    // Platform takes any user with access to the workspace, which includes collaborators
+    private MemberDbDto findOrganizationMemberOrCollaborator(Long orgId, String name) throws ApiException {
         try {
             return findOrganizationMemberByName(orgId, name);
         } catch (MemberNotFoundException e) {

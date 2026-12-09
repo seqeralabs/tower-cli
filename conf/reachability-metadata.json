@@ -962,6 +962,9 @@
           "name": "member"
         },
         {
+          "name": "memberId"
+        },
+        {
           "name": "agent"
         },
         {
