@@ -884,4 +884,17 @@ class ParticipantsCmdTest extends BaseCmdTest {
         assertEquals(errorMessage(out.app, new TowerException("Budgets can only be given to a member or collaborator, not to a team")), out.stdErr);
         assertEquals(1, out.exitCode);
     }
+
+    @Test
+    void testAddWithBudgetsAndOverwriteIsRefused(MockServerClient mock) {
+        // MockServer isn't reset between the tests of this class: compare the recorded requests instead
+        int requestsBefore = mock.retrieveRecordedRequests(request()).length;
+
+        ExecOut out = exec(mock, "participants", "add", "-w", "75887156211589", "-n", "julio", "-t", "MEMBER", "--overwrite", "--budget", "CPU_HOURS=100");
+
+        assertEquals(errorMessage(out.app, new TowerException("--budget can't be combined with --overwrite: remove the participant first with 'tw participants delete'")), out.stdErr);
+        assertEquals(1, out.exitCode);
+        // Refused before any request, so the participant is never removed
+        assertEquals(requestsBefore, mock.retrieveRecordedRequests(request()).length);
+    }
 }
