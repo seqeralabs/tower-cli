@@ -105,6 +105,10 @@ public class AddCmd extends AbstractParticipantsCmd {
         if (type == ParticipantType.TEAM) {
             throw new TowerException("Budgets can only be given to a member or collaborator, not to a team");
         }
+        // Platform checks the budgets only after --overwrite has removed the participant: a refused budget would leave them out
+        if (overwrite) {
+            throw new TowerException("--budget can't be combined with --overwrite: remove the participant first with 'tw participants delete'");
+        }
         if (budgets.values().stream().anyMatch(amount -> amount < 0)) {
             throw new TowerException("The budget amount must be zero or more");
         }
