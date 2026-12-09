@@ -31,10 +31,14 @@ import static io.seqera.tower.cli.responses.budgets.BudgetFormat.TABLE_PREFIX;
 import static io.seqera.tower.cli.responses.budgets.BudgetFormat.amount;
 import static io.seqera.tower.cli.responses.budgets.BudgetFormat.holderKind;
 import static io.seqera.tower.cli.utils.FormatHelper.formatDate;
+import static io.seqera.tower.cli.utils.FormatHelper.formatDescription;
 import static io.seqera.tower.cli.utils.FormatHelper.formatEnum;
 import static io.seqera.tower.cli.utils.FormatHelper.formatUntrusted;
 
 public class BudgetChangesList extends Response {
+
+    // A reason can take 1000 characters, and the table pads every row to its longest cell: JSON output has it in full
+    private static final int REASON_MAX_LENGTH = 60;
 
     public final String target;
     public final List<ListBudgetChangesResponseBudgetChange> changes;
@@ -66,7 +70,7 @@ public class BudgetChangesList extends Response {
         for (ListBudgetChangesResponseBudgetChange change : changes) {
             table.addRow(formatDate(change.getCreatedAt()), Objects.toString(change.getAction(), ""), formatEnum(change.getType()),
                     budgetOf(change), amount(change.getPreviousAmount()), amount(change.getNewAmount()),
-                    changedBy(change), formatUntrusted(change.getReason()));
+                    changedBy(change), reason(change));
         }
         table.print();
 
@@ -84,6 +88,13 @@ public class BudgetChangesList extends Response {
             return String.format("workspace %s", workspaceName);
         }
         return "organization";
+    }
+
+    private static String reason(ListBudgetChangesResponseBudgetChange change) {
+        if (change.getReason() == null) {
+            return "";
+        }
+        return formatUntrusted(formatDescription(change.getReason(), REASON_MAX_LENGTH));
     }
 
     // The user name is null once the user no longer exists
