@@ -121,11 +121,11 @@ public abstract class AbstractApiCmd extends AbstractCmd {
     public static final String USER_WORKSPACE_NAME = "user";
     public static final String WORKSPACE_REF_SEPARATOR = "/";
 
-    // Some endpoints take a body on DELETE (e.g. data-link content). The SDK suppresses Jersey's HTTP compliance
-    // check, so the request is sent, but Jersey still logs a warning to stderr. Strong reference: JUL holds loggers weakly.
     // The API caps agent pages at 100 entries
     private static final int AGENTS_MAX_PAGE_SIZE = 100;
 
+    // Some endpoints take a body on DELETE (e.g. data-link content). The SDK suppresses Jersey's HTTP compliance
+    // check, so the request is sent, but Jersey still logs a warning to stderr. Strong reference: JUL holds loggers weakly.
     private static final Logger JERSEY_INVOCATION_LOGGER = Logger.getLogger("org.glassfish.jersey.client.JerseyInvocation");
 
     static {
