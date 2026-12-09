@@ -27,8 +27,11 @@ public class BudgetHolderOptions {
 
     public static class Holder {
 
-        @Option(names = {"--member"}, description = "Username or email of a user with access to the workspace, for their member budget.")
+        @Option(names = {"--member"}, description = "Username or email of a user with access to the workspace, for their member budget. Looking it up needs the organization owner role: workspace owners and admins give --member-id instead.")
         public String member;
+
+        @Option(names = {"--member-id"}, description = "User ID of a user with access to the workspace, for their member budget, as the ID column of 'tw budgets list' shows it.")
+        public Long memberId;
 
         @Option(names = {"--agent"}, description = "Name of an agent of the workspace, for its budget.")
         public String agent;

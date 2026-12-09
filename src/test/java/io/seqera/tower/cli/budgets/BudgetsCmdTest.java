@@ -226,6 +226,30 @@ class BudgetsCmdTest extends BaseCmdTest {
         assertEquals(1, out.exitCode);
     }
 
+    @Test
+    void testSetMemberBudgetByNameNeedsOrganizationOwner(MockServerClient mock) {
+        // A workspace owner or admin may set member budgets but not list the organization members
+        mock.when(request().withMethod("GET").withPath(ORG_PATH + "/members"))
+                .respond(response().withStatusCode(403).withBody("{\"message\": \"Operation not allowed\"}").withContentType(MediaType.APPLICATION_JSON));
+
+        ExecOut out = exec(mock, "budgets", "set", "-w", WSP_ID, "--member", "jordi", "-t", "CPU_HOURS", "-a", "50");
+
+        assertEquals(errorMessage(out.app, new TowerException("Looking up member 'jordi' by name needs the organization owner role: give their user ID with --member-id instead")), out.stdErr);
+        assertEquals(1, out.exitCode);
+    }
+
+    @ParameterizedTest
+    @EnumSource(OutputType.class)
+    void testSetMemberBudgetById(OutputType format, MockServerClient mock) throws JsonProcessingException {
+        respondJson(mock, request().withMethod("PUT").withPath(WSP_PATH + "/budgets/CPU_HOURS/holders/USER/1264")
+                .withBody(json("{\"amount\": 50}")), BUDGET_SET);
+
+        ExecOut out = exec(format, mock, "budgets", "set", "-w", WSP_ID, "--member-id", "1264", "-t", "CPU_HOURS", "-a", "50");
+
+        assertOutput(format, out, new BudgetSet("member '1264' of workspace " + WSP_REF, BudgetType.CPU_HOURS, budgetSet()));
+        mock.verify(request().withPath(ORG_PATH + "/members"), never());
+    }
+
     @ParameterizedTest
     @EnumSource(OutputType.class)
     void testSetAgentBudgetByName(OutputType format, MockServerClient mock) throws JsonProcessingException {
