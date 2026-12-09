@@ -32,6 +32,7 @@ import static io.seqera.tower.cli.responses.budgets.BudgetFormat.exceeded;
 import static io.seqera.tower.cli.responses.budgets.BudgetFormat.usage;
 import static io.seqera.tower.cli.utils.FormatHelper.formatDate;
 import static io.seqera.tower.cli.utils.FormatHelper.formatEnum;
+import static io.seqera.tower.cli.utils.FormatHelper.formatUntrusted;
 
 public class OrganizationBudgetsList extends Response {
 
@@ -61,7 +62,7 @@ public class OrganizationBudgetsList extends Response {
         table.setPrefix(TABLE_PREFIX);
         for (ListBudgetsResponseWorkspaceBudgets workspace : workspaces) {
             for (BudgetAndUsage budget : Objects.requireNonNullElse(workspace.getBudgets(), List.<BudgetAndUsage>of())) {
-                table.addRow(Objects.toString(workspace.getWorkspaceId(), ""), Objects.toString(workspace.getWorkspaceName(), ""),
+                table.addRow(Objects.toString(workspace.getWorkspaceId(), ""), formatUntrusted(workspace.getWorkspaceName()),
                         formatEnum(budget.getType()), amount(budget.getAmount()), usage(budget.getUsed()),
                         usage(budget.getRemaining()), exceeded(budget.getExceeded()));
             }

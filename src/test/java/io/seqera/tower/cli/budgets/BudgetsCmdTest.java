@@ -351,9 +351,9 @@ class BudgetsCmdTest extends BaseCmdTest {
                 {"changes": [
                   {"id": 3, "action": "UPDATED", "type": "CPU_HOURS", "holderType": "USER", "holderId": "1264", "holderName": "jordi",
                    "workspaceId": 75887156211589, "workspaceName": "workspace1", "previousAmount": 40, "newAmount": 50,
-                   "actorUserId": 1264, "actorUserName": "jordi", "reason": "More runs\\u001b[2J this month", "createdAt": "2026-12-02T10:00:00Z"},
+                   "actorUserId": 1264, "actorUserName": "jordi\\u001b[1m", "reason": "More runs\\u001b[2J this month", "createdAt": "2026-12-02T10:00:00Z"},
                   {"id": 2, "action": "CREATED", "type": "CPU_HOURS", "holderType": null, "holderId": null,
-                   "workspaceId": 75887156211589, "workspaceName": "workspace1", "previousAmount": null, "newAmount": 100,
+                   "workspaceId": 75887156211589, "workspaceName": "workspace1\\u001b[31m", "previousAmount": null, "newAmount": 100,
                    "actorUserId": 7, "actorUserName": null, "reason": null, "createdAt": "2026-12-01T10:00:00Z"}
                 ], "totalSize": 12}
                 """;
@@ -366,8 +366,8 @@ class BudgetsCmdTest extends BaseCmdTest {
 
         assertOutput(format, out, new BudgetChangesList("workspace " + WSP_REF,
                 parseJson(changes, ListBudgetChangesResponse.class).getChanges(), PaginationInfo.from(null, 10, 2, 12L)));
-        // The reason is written by another user: no control character may reach the terminal
-        assertFalse(out.stdOut.contains("\u001b[2J"));
+        // Reasons and names are written by other users: no control character may reach the terminal
+        assertFalse(out.stdOut.contains("\u001b"), out.stdOut);
     }
 
     @Test

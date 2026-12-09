@@ -85,7 +85,7 @@ public class BudgetChangesList extends Response {
         }
         if (change.getWorkspaceId() != null) {
             String workspaceName = Objects.requireNonNullElse(change.getWorkspaceName(), change.getWorkspaceId().toString());
-            return String.format("workspace %s", workspaceName);
+            return String.format("workspace %s", formatUntrusted(workspaceName));
         }
         return "organization";
     }
@@ -100,7 +100,7 @@ public class BudgetChangesList extends Response {
     // The user name is null once the user no longer exists
     private static String changedBy(ListBudgetChangesResponseBudgetChange change) {
         if (change.getActorUserName() != null) {
-            return change.getActorUserName();
+            return formatUntrusted(change.getActorUserName());
         }
         return String.format("user %s", change.getActorUserId());
     }
