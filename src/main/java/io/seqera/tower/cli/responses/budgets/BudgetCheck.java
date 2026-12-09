@@ -30,6 +30,7 @@ import static io.seqera.tower.cli.responses.budgets.BudgetFormat.amount;
 import static io.seqera.tower.cli.responses.budgets.BudgetFormat.usage;
 import static io.seqera.tower.cli.utils.FormatHelper.formatDate;
 import static io.seqera.tower.cli.utils.FormatHelper.formatEnum;
+import static io.seqera.tower.cli.utils.FormatHelper.formatUntrusted;
 
 public class BudgetCheck extends Response {
 
@@ -49,7 +50,7 @@ public class BudgetCheck extends Response {
         }
 
         out.println(ansi(String.format("%n  @|bold,red Launches in workspace %s are refused:|@%n", workspaceRef)));
-        out.println(TABLE_PREFIX + Objects.toString(check.getMessage(), ""));
+        out.println(TABLE_PREFIX + formatUntrusted(check.getMessage()));
         out.println("");
 
         // Only organization owners see the amount and usage of the organization budget
