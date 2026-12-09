@@ -27,6 +27,7 @@ import io.seqera.tower.cli.responses.participants.ParticipantLeft;
 import io.seqera.tower.cli.responses.participants.ParticipantUpdated;
 import io.seqera.tower.cli.responses.participants.ParticipantsList;
 import io.seqera.tower.cli.utils.PaginationInfo;
+import io.seqera.tower.cli.utils.ResponseHelper;
 import io.seqera.tower.model.AddParticipantResponse;
 import io.seqera.tower.model.BudgetType;
 import io.seqera.tower.model.ListMembersResponse;
@@ -43,6 +44,8 @@ import org.mockserver.client.MockServerClient;
 import org.mockserver.matchers.MatchType;
 import org.mockserver.model.MediaType;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.util.Arrays;
 import java.util.List;
 
@@ -50,6 +53,7 @@ import static io.seqera.tower.cli.utils.JsonHelper.parseJson;
 import static io.seqera.tower.cli.utils.JsonHelper.prettyJson;
 import static org.apache.commons.lang3.StringUtils.chop;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockserver.matchers.Times.exactly;
 import static org.mockserver.model.HttpRequest.request;
 import static org.mockserver.model.HttpResponse.response;
@@ -873,8 +877,24 @@ class ParticipantsCmdTest extends BaseCmdTest {
         ExecOut out = exec(format, mock, "participants", "add", "-w", "75887156211589", "-n", "julio", "-t", "MEMBER",
                 "--budget", "CPU_HOURS=100", "--budget", "TOKENS=5000");
 
-        assertOutput(format, out, new ParticipantAdded(parseJson(added, AddParticipantResponse.class).getParticipant(), "workspace1",
-                List.of(new MemberBudgetError().type(BudgetType.TOKENS).message("Missing permission to set member budgets"))));
+        // Added, but not every budget was set: the output goes to stdout as usual, with a failing exit code
+        ParticipantAdded expected = new ParticipantAdded(parseJson(added, AddParticipantResponse.class).getParticipant(), "workspace1",
+                List.of(new MemberBudgetError().type(BudgetType.TOKENS).message("Missing permission to set member budgets")));
+        StringWriter expectedOut = new StringWriter();
+        ResponseHelper.outputFormat(new PrintWriter(expectedOut), expected, format);
+        assertEquals("", out.stdErr);
+        assertEquals(chop(expectedOut.toString()), out.stdOut);
+        assertEquals(1, out.exitCode);
+    }
+
+    @Test
+    void testBudgetErrorMessageIsPrintedAsIs() {
+        ParticipantResponseDto participant = new ParticipantResponseDto().type(ParticipantType.MEMBER).userName("julio").wspRole("launch");
+
+        String out = new ParticipantAdded(participant, "workspace1",
+                List.of(new MemberBudgetError().type(BudgetType.TOKENS).message("Not allowed |@ here\u001b[2J"))).toString();
+
+        assertTrue(out.contains("TOKENS budget was not set: Not allowed |@ here[2J"), out);
     }
 
     @Test

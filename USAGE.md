@@ -750,7 +750,7 @@ tw budgets list -w my-org/my-workspace --month 2026-11
 tw budgets statement -o my-org --month 2026-11 > budget-statement-2026-11.csv
 ```
 
-To give a budget to a new member or collaborator when adding them to a workspace, repeat `--budget TYPE=AMOUNT`: `tw participants add -w my-org/my-workspace -n alice -t MEMBER --budget CPU_HOURS=100 --budget TOKENS=500000`. The participant is added even when a budget can't be set; the output lists each budget that wasn't. `--budget` can't be combined with `--overwrite`, as a refused budget would leave the person removed from the workspace.
+To give a budget to a new member or collaborator when adding them to a workspace, repeat `--budget TYPE=AMOUNT`: `tw participants add -w my-org/my-workspace -n alice -t MEMBER --budget CPU_HOURS=100 --budget TOKENS=500000`. The participant is added even when a budget can't be set; the output lists each budget that wasn't, and `tw` exits with code 1. `--budget` can't be combined with `--overwrite`, as a refused budget would leave the person removed from the workspace.
 
 ## Organization administration
 
