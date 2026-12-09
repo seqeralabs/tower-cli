@@ -20,11 +20,13 @@ import io.seqera.tower.cli.responses.Response;
 import io.seqera.tower.model.MemberBudgetError;
 import io.seqera.tower.model.ParticipantResponseDto;
 import io.seqera.tower.model.ParticipantType;
+import picocli.CommandLine;
 
 import java.util.List;
 import java.util.Objects;
 
 import static io.seqera.tower.cli.utils.FormatHelper.formatEnum;
+import static io.seqera.tower.cli.utils.FormatHelper.formatUntrusted;
 
 public class ParticipantAdded extends Response {
 
@@ -46,11 +48,20 @@ public class ParticipantAdded extends Response {
         }
 
         StringBuilder message = new StringBuilder(ansi(String.format("%n  @|yellow User '%s' was added as participant to '%s' workspace with role '%s'|@%n", participant.getUserName(), workspaceName, participant.getWspRole())));
-        // Platform adds the participant even when a budget cannot be set
+        // Platform adds the participant even when a budget cannot be set. Its message stays out of the markup, which
+        // a "|@" in it would end.
         for (MemberBudgetError error : budgetErrors) {
-            message.append(ansi(String.format("  @|red %s budget was not set: %s|@%n", formatEnum(error.getType()), error.getMessage())));
+            message.append(ansi(String.format("  @|red %s budget was not set:|@ ", formatEnum(error.getType()))))
+                    .append(formatUntrusted(error.getMessage()))
+                    .append(System.lineSeparator());
         }
         return message.toString();
+    }
+
+    // The participant was added, but a script must not carry on as if every budget was set
+    @Override
+    public int getExitCode() {
+        return budgetErrors.isEmpty() ? CommandLine.ExitCode.OK : CommandLine.ExitCode.SOFTWARE;
     }
 
 }
