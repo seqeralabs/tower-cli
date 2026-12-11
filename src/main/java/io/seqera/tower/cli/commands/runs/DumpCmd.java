@@ -18,6 +18,7 @@ package io.seqera.tower.cli.commands.runs;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.seqera.tower.ApiException;
+import io.seqera.tower.ApiResponse;
 import io.seqera.tower.cli.commands.global.WorkspaceOptionalOptions;
 import io.seqera.tower.cli.exceptions.TowerException;
 import io.seqera.tower.cli.responses.Response;
@@ -48,6 +49,8 @@ import java.io.PrintWriter;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Command(
@@ -289,9 +292,11 @@ public class DumpCmd extends AbstractRunsCmd {
     private void addTaskLog(TarFileHelper.TarFileAppender tar, Long taskId, String logName, Long workspaceId, String workflowId) throws ApiException, IOException {
         try {
 
-            File file = workflowsApi().downloadWorkflowTaskLog(workflowId, taskId, logName, workspaceId);
-            String fileName = String.format("tasks/%d/%s", taskId, logName);
-            tar.add(fileName, file);
+            ApiResponse<File> response = workflowsApi().downloadWorkflowTaskLogWithHttpInfo(workflowId, taskId, logName, workspaceId);
+            // Platform returns a log that was compressed in the work dir (e.g. .fusion.log.gz) as application/gzip
+            String entryName = isGzip(response) && !logName.endsWith(".gz") ? logName + ".gz" : logName;
+            String fileName = String.format("tasks/%d/%s", taskId, entryName);
+            tar.add(fileName, response.getData());
 
         } catch (ApiException e) {
             // Ignore error 404 that means that the file is no longer available
@@ -300,6 +305,17 @@ public class DumpCmd extends AbstractRunsCmd {
                 throw e;
             }
         }
+    }
+
+    private static boolean isGzip(ApiResponse<?> response) {
+        Map<String, List<String>> headers = response.getHeaders();
+        if (headers == null) {
+            return false;
+        }
+        return headers.entrySet().stream()
+                .filter(e -> "content-type".equalsIgnoreCase(e.getKey()) && e.getValue() != null)
+                .flatMap(e -> e.getValue().stream())
+                .anyMatch(value -> value != null && value.trim().toLowerCase(Locale.ROOT).startsWith("application/gzip"));
     }
 
     private DescribeWorkflowResponse getWorkflowDescription(Long workspaceId) throws ApiException {
