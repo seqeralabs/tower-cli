@@ -984,7 +984,6 @@ class RunsCmdTest extends BaseCmdTest {
     @Test
     void testDumpRuns(MockServerClient mock) throws IOException {
 
-        byte[] sampleUserInfoBytes = loadResource("user");
         byte[] sampleServiceInfoBytes = loadResource("info/service-info");
         byte[] sampleDescribeWorkflowBytes = loadResource("workflow_view");
         byte[] sampleWorkflowProgressBytes = loadResource("workflow_progress");
@@ -994,7 +993,6 @@ class RunsCmdTest extends BaseCmdTest {
         byte[] sampleWorkflowLaunchBytes = loadResource("runs/workflow_launch");
         byte[] sampleLaunchBytes = loadResource("launch_view");
 
-        //DescribeUserResponse sampleUserInfo = fromJSON(sampleUserInfoBytes, DescribeUserResponse.class);
         ServiceInfoResponse sampleServiceInfo = fromJSON(sampleServiceInfoBytes, ServiceInfoResponse.class);
         DescribeWorkflowResponse sampleDescribeWorkflow = fromJSON(sampleDescribeWorkflowBytes, DescribeWorkflowResponse.class);
         GetProgressResponse sampleWorkflowProgress = fromJSON(sampleWorkflowProgressBytes, GetProgressResponse.class);
@@ -1003,68 +1001,10 @@ class RunsCmdTest extends BaseCmdTest {
         DescribeWorkflowLaunchResponse sampleWorkflowLaunch = fromJSON(sampleWorkflowLaunchBytes, DescribeWorkflowLaunchResponse.class);
         DescribeLaunchResponse sampleLaunch = fromJSON(sampleLaunchBytes, DescribeLaunchResponse.class);
 
-
-        mock.when(
-                request().withMethod("GET").withPath("/user-info"), exactly(1)
-        ).respond(
-                response().withStatusCode(200).withBody(sampleUserInfoBytes).withContentType(MediaType.APPLICATION_JSON)
-        );
-
-        mock.when(
-                request().withMethod("GET").withPath("/service-info"), exactly(1)
-        ).respond(
-                response().withStatusCode(200).withBody(sampleServiceInfoBytes).withContentType(MediaType.APPLICATION_JSON)
-        );
-
-        mock.when(
-                request().withMethod("GET")
-                        .withPath("/workflow/5mDfiUtqyptDib")
-                        .withQueryStringParameter("attributes", "labels,optimized"),
-                exactly(1)
-        ).respond(
-                response().withStatusCode(200).withBody(sampleDescribeWorkflowBytes).withContentType(MediaType.APPLICATION_JSON)
-        );
-
-        mock.when(
-                request().withMethod("GET").withPath("/workflow/5mDfiUtqyptDib/progress"), exactly(1)
-        ).respond(
-                response().withStatusCode(200).withBody(sampleWorkflowProgressBytes).withContentType(MediaType.APPLICATION_JSON)
-        );
-
-        mock.when(
-                request().withMethod("GET").withPath("/workflow/5mDfiUtqyptDib/download")
-                        .withQueryStringParameter("fileName", "nf-5mDfiUtqyptDib.log"), exactly(1)
-        ).respond(
-                response().withStatusCode(200).withBody(sampleWorkflowLog).withContentType(MediaType.APPLICATION_BINARY)
-        );
-
-        mock.when(
-                request().withMethod("GET").withPath("/workflow/5mDfiUtqyptDib/metrics"), exactly(1)
-        ).respond(
-                response().withStatusCode(200).withBody(sampleWorkflowMetricsBytes).withContentType(MediaType.APPLICATION_JSON)
-        );
-
-        mock.when(
-                request().withMethod("GET").withPath("/workflow/5mDfiUtqyptDib/tasks"), exactly(1)
-        ).respond(
-                response().withStatusCode(200).withBody(sampleTaskListBytes).withContentType(MediaType.APPLICATION_JSON)
-        );
-
-        mock.when(
-                request().withMethod("GET").withPath("/workflow/5mDfiUtqyptDib/launch"), exactly(1)
-        ).respond(
-                response().withStatusCode(200).withBody(sampleWorkflowLaunchBytes).withContentType(MediaType.APPLICATION_JSON)
-        );
-
-        mock.when(
-                request().withMethod("GET").withPath("/launch/5SCyEXKrCqFoGzOXGpesr5"), exactly(1)
-        ).respond(
-                response().withStatusCode(200).withBody(sampleLaunchBytes).withContentType(MediaType.APPLICATION_JSON)
-        );
-
+        String workflowRunId = "5mDfiUtqyptDib";
+        mockDumpRequests(mock, workflowRunId);
 
         File file = new File(tempFile("", "test-dump-runs", ".tar.gz"));
-        String workflowRunId = "5mDfiUtqyptDib";
 
         ExecOut out = exec(mock, "runs", "dump", "-i", workflowRunId, "-o", file.getAbsolutePath(), "--silent");
         assertEquals("", out.stdErr);
@@ -1204,23 +1144,23 @@ class RunsCmdTest extends BaseCmdTest {
     }
 
     private void mockDumpRequests(MockServerClient mock, String workflowRunId) {
-        mock.when(request().withMethod("GET").withPath("/user-info"))
+        mock.when(request().withMethod("GET").withPath("/user-info"), exactly(1))
                 .respond(response().withStatusCode(200).withBody(loadResource("user")).withContentType(MediaType.APPLICATION_JSON));
-        mock.when(request().withMethod("GET").withPath("/service-info"))
+        mock.when(request().withMethod("GET").withPath("/service-info"), exactly(1))
                 .respond(response().withStatusCode(200).withBody(loadResource("info/service-info")).withContentType(MediaType.APPLICATION_JSON));
-        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId).withQueryStringParameter("attributes", "labels,optimized"))
+        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId).withQueryStringParameter("attributes", "labels,optimized"), exactly(1))
                 .respond(response().withStatusCode(200).withBody(loadResource("workflow_view")).withContentType(MediaType.APPLICATION_JSON));
-        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/progress"))
+        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/progress"), exactly(1))
                 .respond(response().withStatusCode(200).withBody(loadResource("workflow_progress")).withContentType(MediaType.APPLICATION_JSON));
-        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/download").withQueryStringParameter("fileName", "nf-" + workflowRunId + ".log"))
+        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/download").withQueryStringParameter("fileName", "nf-" + workflowRunId + ".log"), exactly(1))
                 .respond(response().withStatusCode(200).withBody(loadResource("runs/download", "txt")).withContentType(MediaType.APPLICATION_BINARY));
-        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/metrics"))
+        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/metrics"), exactly(1))
                 .respond(response().withStatusCode(200).withBody(loadResource("runs/runs_metrics")).withContentType(MediaType.APPLICATION_JSON));
-        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/tasks"))
+        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/tasks"), exactly(1))
                 .respond(response().withStatusCode(200).withBody(loadResource("runs/tasks_list_response")).withContentType(MediaType.APPLICATION_JSON));
-        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/launch"))
+        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/launch"), exactly(1))
                 .respond(response().withStatusCode(200).withBody(loadResource("runs/workflow_launch")).withContentType(MediaType.APPLICATION_JSON));
-        mock.when(request().withMethod("GET").withPath("/launch/5SCyEXKrCqFoGzOXGpesr5"))
+        mock.when(request().withMethod("GET").withPath("/launch/5SCyEXKrCqFoGzOXGpesr5"), exactly(1))
                 .respond(response().withStatusCode(200).withBody(loadResource("launch_view")).withContentType(MediaType.APPLICATION_JSON));
     }
 
