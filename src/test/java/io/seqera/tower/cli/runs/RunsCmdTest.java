@@ -64,6 +64,8 @@ import org.mockserver.matchers.Times;
 import org.mockserver.model.MediaType;
 import org.mockserver.verify.VerificationTimes;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -73,10 +75,13 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
 
 import static io.seqera.tower.cli.commands.AbstractApiCmd.USER_WORKSPACE_NAME;
 import static io.seqera.tower.cli.utils.JsonHelper.parseJson;
 import static org.apache.commons.lang3.StringUtils.chop;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockserver.matchers.Times.exactly;
@@ -1148,6 +1153,75 @@ class RunsCmdTest extends BaseCmdTest {
             assertEquals(expect, actual);
         }
 
+    }
+
+    @Test
+    void testDumpRunsFusionLogs(MockServerClient mock) throws IOException {
+
+        String workflowRunId = "5mDfiUtqyptDib";
+        mockDumpRequests(mock, workflowRunId);
+
+        // Task 1: Fusion compressed its log, Platform serves .fusion.log.gz as application/gzip
+        byte[] plainLog = "fusion log line 1\nfusion log line 2\n".getBytes(StandardCharsets.UTF_8);
+        var gzipped = new ByteArrayOutputStream();
+        try (var gz = new GZIPOutputStream(gzipped)) {
+            gz.write(plainLog);
+        }
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/download/1")
+                        .withQueryStringParameter("fileName", ".fusion.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody(gzipped.toByteArray()).withContentType(MediaType.parse("application/gzip"))
+        );
+
+        // Task 2: plain log
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/download/2")
+                        .withQueryStringParameter("fileName", ".fusion.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody(plainLog).withContentType(MediaType.APPLICATION_BINARY)
+        );
+
+        File file = new File(tempFile("", "test-dump-runs-fusion", ".tar.gz"));
+
+        ExecOut out = exec(mock, "runs", "dump", "-i", workflowRunId, "-o", file.getAbsolutePath(), "--add-fusion-logs", "--silent");
+        assertEquals("", out.stdErr);
+        assertEquals(0, out.exitCode);
+
+        // Compressed log is saved with its .gz extension and still gunzips to the original text
+        assertTrue(TarFileHelper.readContentFile(file.toPath(), "tasks/1/.fusion.log").isEmpty());
+        var compressed = TarFileHelper.readContentFile(file.toPath(), "tasks/1/.fusion.log.gz");
+        assertTrue(compressed.isPresent());
+        try (var gz = new GZIPInputStream(new ByteArrayInputStream(compressed.get()))) {
+            assertArrayEquals(plainLog, gz.readAllBytes());
+        }
+
+        // Plain log keeps its name
+        assertTrue(TarFileHelper.readContentFile(file.toPath(), "tasks/2/.fusion.log.gz").isEmpty());
+        var plain = TarFileHelper.readContentFile(file.toPath(), "tasks/2/.fusion.log");
+        assertTrue(plain.isPresent());
+        assertArrayEquals(plainLog, plain.get());
+    }
+
+    private void mockDumpRequests(MockServerClient mock, String workflowRunId) {
+        mock.when(request().withMethod("GET").withPath("/user-info"))
+                .respond(response().withStatusCode(200).withBody(loadResource("user")).withContentType(MediaType.APPLICATION_JSON));
+        mock.when(request().withMethod("GET").withPath("/service-info"))
+                .respond(response().withStatusCode(200).withBody(loadResource("info/service-info")).withContentType(MediaType.APPLICATION_JSON));
+        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId).withQueryStringParameter("attributes", "labels,optimized"))
+                .respond(response().withStatusCode(200).withBody(loadResource("workflow_view")).withContentType(MediaType.APPLICATION_JSON));
+        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/progress"))
+                .respond(response().withStatusCode(200).withBody(loadResource("workflow_progress")).withContentType(MediaType.APPLICATION_JSON));
+        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/download").withQueryStringParameter("fileName", "nf-" + workflowRunId + ".log"))
+                .respond(response().withStatusCode(200).withBody(loadResource("runs/download", "txt")).withContentType(MediaType.APPLICATION_BINARY));
+        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/metrics"))
+                .respond(response().withStatusCode(200).withBody(loadResource("runs/runs_metrics")).withContentType(MediaType.APPLICATION_JSON));
+        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/tasks"))
+                .respond(response().withStatusCode(200).withBody(loadResource("runs/tasks_list_response")).withContentType(MediaType.APPLICATION_JSON));
+        mock.when(request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/launch"))
+                .respond(response().withStatusCode(200).withBody(loadResource("runs/workflow_launch")).withContentType(MediaType.APPLICATION_JSON));
+        mock.when(request().withMethod("GET").withPath("/launch/5SCyEXKrCqFoGzOXGpesr5"))
+                .respond(response().withStatusCode(200).withBody(loadResource("launch_view")).withContentType(MediaType.APPLICATION_JSON));
     }
 
     private static <T> T fromJSON(byte[] json, Class<T> clazz) throws JsonProcessingException {
