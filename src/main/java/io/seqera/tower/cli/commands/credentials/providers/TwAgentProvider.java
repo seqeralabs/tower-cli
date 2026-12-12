@@ -30,6 +30,12 @@ public class TwAgentProvider extends AbstractProvider<AgentSecurityKeys> {
     @Option(names = {"--work-dir"}, description = "Default work directory path for workflow execution on the agent. Must be accessible to the agent process. Default: $TW_AGENT_WORK.", defaultValue = "$TW_AGENT_WORK")
     public String workDir;
 
+    @Option(names = {"--shared"}, negatable = true, description = "Share these credentials with all workspace users. Their pipelines then run through the credentials owner's Tower Agent connection, and so as the owner's user on the cluster. Use --no-shared to stop sharing. On update, it defaults to the sharing of the existing credentials.")
+    public Boolean shared;
+
+    // Sharing of the existing credentials, used on update when '--[no-]shared' is not given
+    private Boolean inheritedShared;
+
     public TwAgentProvider() {
         super(ProviderEnum.TW_AGENT);
     }
@@ -38,6 +44,22 @@ public class TwAgentProvider extends AbstractProvider<AgentSecurityKeys> {
     public AgentSecurityKeys securityKeys() throws IOException {
         return new AgentSecurityKeys()
                 .connectionId(connectionId)
-                .workDir(workDir);
+                .workDir(workDir)
+                .shared(getShared());
+    }
+
+    public boolean hasShared() {
+        return shared != null;
+    }
+
+    public void inheritShared(Boolean shared) {
+        this.inheritedShared = shared;
+    }
+
+    private Boolean getShared() {
+        if (shared == null) {
+            return inheritedShared;
+        }
+        return shared;
     }
 }
