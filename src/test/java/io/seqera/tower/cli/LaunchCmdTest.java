@@ -25,6 +25,7 @@ import io.seqera.tower.cli.exceptions.InvalidResponseException;
 import io.seqera.tower.cli.exceptions.StatusCheckFailedException;
 import io.seqera.tower.cli.exceptions.TowerException;
 import io.seqera.tower.cli.responses.runs.RunSubmited;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
@@ -47,6 +48,11 @@ import static org.mockserver.model.StringBody.subString;
 
 
 class LaunchCmdTest extends BaseCmdTest {
+
+    @BeforeEach
+    void init(MockServerClient mock) {
+        mock.reset();
+    }
 
     @Test
     void testInvalidAuth(MockServerClient mock) {
@@ -275,6 +281,122 @@ class LaunchCmdTest extends BaseCmdTest {
         ExecOut out = exec(format, mock, "launch", "https://github.com/nextflow-io/hello");
 
         assertOutput(format, out, new RunSubmited("57ojrWRzTyous", null, baseUserUrl(mock, "jordi"), USER_WORKSPACE_NAME));
+    }
+
+    @ParameterizedTest
+    @EnumSource(OutputType.class)
+    void testSubmitGithubPipelineWithComputeEnvConfig(OutputType format, MockServerClient mock) {
+        mockGithubLaunch(mock, "\"nextflowConfig\": \"nextflow_config\",");
+
+        // Run the command
+        ExecOut out = exec(format, mock, "launch", "https://github.com/nextflow-io/hello");
+
+        // Assert results
+        assertOutput(format, out, new RunSubmited("57ojrWRzTyous", null, baseUserUrl(mock, "jordi"), USER_WORKSPACE_NAME));
+        mock.verify(request().withMethod("POST").withPath("/workflow/launch")
+                .withBody(json("""
+                    {
+                        "launch":{
+                            "computeEnvId":"1uJweHHZTo7gydE6pyDt7x",
+                            "pipeline":"https://github.com/nextflow-io/hello",
+                            "workDir":"s3://nextflow-ci/jordeu",
+                            "configText":"nextflow_config"
+                        }
+                    }""")), VerificationTimes.once());
+    }
+
+    @ParameterizedTest
+    @EnumSource(OutputType.class)
+    void testSubmitGithubPipelineWithoutComputeEnvConfig(OutputType format, MockServerClient mock) {
+        mockGithubLaunch(mock);
+
+        // Run the command
+        ExecOut out = exec(format, mock, "launch", "https://github.com/nextflow-io/hello");
+
+        // Assert results: nothing configured on the compute env means no configText is sent at all
+        assertOutput(format, out, new RunSubmited("57ojrWRzTyous", null, baseUserUrl(mock, "jordi"), USER_WORKSPACE_NAME));
+        mock.verify(request().withMethod("POST").withPath("/workflow/launch")
+                .withBody(subString("\"configText\"")), VerificationTimes.exactly(0));
+    }
+
+    @ParameterizedTest
+    @EnumSource(OutputType.class)
+    void testSubmitGithubPipelineOverridingComputeEnvConfig(OutputType format, MockServerClient mock) throws IOException {
+        mockGithubLaunch(mock, "\"nextflowConfig\": \"nextflow_config\",");
+
+        // Run the command
+        ExecOut out = exec(format, mock, "launch", "https://github.com/nextflow-io/hello",
+                "--config", tempFile("extra_config", "nextflow", "config"));
+
+        // Assert results: the user's --config wins over the compute environment's config
+        assertOutput(format, out, new RunSubmited("57ojrWRzTyous", null, baseUserUrl(mock, "jordi"), USER_WORKSPACE_NAME));
+        mock.verify(request().withMethod("POST").withPath("/workflow/launch")
+                .withBody(json("{\"launch\":{\"configText\":\"extra_config\"}}")), VerificationTimes.once());
+        mock.verify(request().withMethod("POST").withPath("/workflow/launch")
+                .withBody(subString("nextflow_config")), VerificationTimes.exactly(0));
+    }
+
+    @Test
+    void testSubmitLaunchpadPipelineWithPrimaryComputeEnvConfig(MockServerClient mock) {
+
+        // Create server expectation
+        mock.when(
+                request().withMethod("GET").withPath("/pipelines"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody(loadResource("pipelines_sarek")).withContentType(MediaType.APPLICATION_JSON)
+        );
+
+        // A saved pipeline without a pinned compute environment or a work directory
+        mock.when(
+                request().withMethod("GET").withPath("/pipelines/250911634275687/launch"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody("{\"launch\":{\"id\":\"5nmCvXcarkvv8tELMF4KyY\",\"pipeline\":\"https://github.com/nf-core/sarek\"}}").withContentType(MediaType.APPLICATION_JSON)
+        );
+
+        mock.when(
+                request().withMethod("GET").withPath("/compute-envs").withQueryStringParameter("status", "AVAILABLE"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody("{\"computeEnvs\":[{\"id\":\"1uJweHHZTo7gydE6pyDt7x\",\"name\":\"demo\",\"platform\":\"aws-batch\",\"status\":\"AVAILABLE\",\"primary\":true}]}").withContentType(MediaType.APPLICATION_JSON)
+        );
+
+        mock.when(
+                request().withMethod("GET").withPath("/compute-envs/1uJweHHZTo7gydE6pyDt7x"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody("{\"computeEnv\":{\"id\":\"1uJweHHZTo7gydE6pyDt7x\",\"name\":\"demo\",\"platform\":\"aws-batch\",\"status\":\"AVAILABLE\",\"config\":{\"workDir\":\"s3://nextflow-ci/jordeu\",\"preRunScript\":\"pre_run_this\",\"postRunScript\":\"post_run_this\",\"nextflowConfig\":\"nextflow_config\",\"discriminator\":\"aws-batch\"}}}").withContentType(MediaType.APPLICATION_JSON)
+        );
+
+        mock.when(
+                request().withMethod("POST").withPath("/workflow/launch")
+                        .withBody(json("""
+                            {
+                                "launch":{
+                                    "id":"5nmCvXcarkvv8tELMF4KyY",
+                                    "computeEnvId":"1uJweHHZTo7gydE6pyDt7x",
+                                    "pipeline":"https://github.com/nf-core/sarek",
+                                    "workDir":"s3://nextflow-ci/jordeu",
+                                    "preRunScript":"pre_run_this",
+                                    "postRunScript":"post_run_this",
+                                    "configText":"nextflow_config"
+                                }
+                            }"""
+                        )),
+                exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody(loadResource("workflow_launch")).withContentType(MediaType.APPLICATION_JSON)
+        );
+
+        mock.when(
+                request().withMethod("GET").withPath("/user-info"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody(loadResource("user")).withContentType(MediaType.APPLICATION_JSON)
+        );
+
+        // Run the command
+        ExecOut out = exec(mock, "launch", "sarek");
+
+        // Assert results: the primary compute environment fills in everything the saved pipeline leaves unset
+        assertEquals("", out.stdErr);
+        assertEquals(0, out.exitCode);
     }
 
     @Test
@@ -911,6 +1033,10 @@ class LaunchCmdTest extends BaseCmdTest {
     }
 
     private void mockGithubLaunch(MockServerClient mock) {
+        mockGithubLaunch(mock, "");
+    }
+
+    private void mockGithubLaunch(MockServerClient mock, String extraFields) {
         mock.when(
                 request().withMethod("GET").withPath("/compute-envs").withQueryStringParameter("status", "AVAILABLE"), exactly(1)
         ).respond(
@@ -919,7 +1045,7 @@ class LaunchCmdTest extends BaseCmdTest {
         mock.when(
                 request().withMethod("GET").withPath("/compute-envs/1uJweHHZTo7gydE6pyDt7x"), exactly(1)
         ).respond(
-                response().withStatusCode(200).withBody("{\"computeEnv\":{\"id\":\"1uJweHHZTo7gydE6pyDt7x\",\"name\":\"demo\",\"platform\":\"aws-batch\",\"status\":\"AVAILABLE\",\"config\":{\"discriminator\":\"aws-batch\",\"workDir\":\"s3://nextflow-ci/jordeu\"}}}").withContentType(MediaType.APPLICATION_JSON)
+                response().withStatusCode(200).withBody("{\"computeEnv\":{\"id\":\"1uJweHHZTo7gydE6pyDt7x\",\"name\":\"demo\",\"platform\":\"aws-batch\",\"status\":\"AVAILABLE\",\"config\":{" + extraFields + "\"discriminator\":\"aws-batch\",\"workDir\":\"s3://nextflow-ci/jordeu\"}}}").withContentType(MediaType.APPLICATION_JSON)
         );
         mock.when(
                 request().withMethod("POST").withPath("/workflow/launch"), exactly(1)

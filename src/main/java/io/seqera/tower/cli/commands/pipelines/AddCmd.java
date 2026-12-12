@@ -96,6 +96,7 @@ public class AddCmd extends AbstractPipelinesCmd {
         String workDirValue = opts.workDir == null && ce != null? ce.getConfig().getWorkDir() : opts.workDir;
         String preRunScriptValue = opts.preRunScript == null && ce != null ? ce.getConfig().getPreRunScript() : FilesHelper.readString(opts.preRunScript);
         String postRunScriptValue = opts.postRunScript == null && ce != null ? ce.getConfig().getPostRunScript() : FilesHelper.readString(opts.postRunScript);
+        String configValue = opts.config == null && ce != null ? ce.getConfig().getNextflowConfig() : FilesHelper.readString(opts.config);
 
         WorkflowLaunchRequest launch = new WorkflowLaunchRequest()
                 .computeEnvId(ce != null ? ce.getId() : null)
@@ -107,7 +108,7 @@ public class AddCmd extends AbstractPipelinesCmd {
                 .paramsText(FilesHelper.readString(opts.paramsFile))
 
                 // Advanced options
-                .configText(FilesHelper.readString(opts.config))
+                .configText(configValue)
                 .towerConfig(FilesHelper.readString(opts.towerConfig))
                 .preRunScript(preRunScriptValue)
                 .postRunScript(postRunScriptValue)
