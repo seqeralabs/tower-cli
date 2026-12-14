@@ -116,4 +116,8 @@ packagers:
       active: RELEASE
       tagName: '{{distributionName}}-{{tagName}}'
       branch: HEAD
+      # The tap's default branch only takes pull requests. Each distribution
+      # pushes its formula to its own branch, and the release workflow opens
+      # one pull request with both.
+      branchPush: 'jreleaser/{{distributionName}}-{{tagName}}'
       commitMessage: '{{distributionName}} {{tagName}}'
