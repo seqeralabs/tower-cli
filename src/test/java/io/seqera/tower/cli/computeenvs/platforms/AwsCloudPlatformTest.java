@@ -25,6 +25,7 @@ import io.seqera.tower.cli.responses.computeenvs.ComputeEnvAdded;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockserver.client.MockServerClient;
 import org.mockserver.model.MediaType;
 
@@ -934,5 +935,225 @@ public class AwsCloudPlatformTest extends BaseCmdTest {
         assertEquals("", out.stdErr);
         assertEquals(0, out.exitCode);
         assertEquals(expected.toString(), out.stdOut);
+    }
+
+    @Test
+    void testAddWithSchedAdditionalRegions(MockServerClient mock) throws IOException {
+        mock.reset();
+
+        // given
+        mock.when(
+                request()
+                        .withMethod("GET")
+                        .withPath("/credentials")
+                        .withQueryStringParameter("platformId", "aws-cloud"),
+                exactly(1)
+        ).respond(
+                response()
+                        .withStatusCode(200)
+                        .withContentType(MediaType.APPLICATION_JSON)
+                        .withBody("{\"credentials\":[{\"id\":\"6XfOhoztUq6de3Dw3X9LSb\",\"name\":\"aws\",\"description\":null,\"discriminator\":\"aws\",\"baseUrl\":null,\"category\":null,\"deleted\":null,\"lastUsed\":\"2021-09-08T18:20:46Z\",\"dateCreated\":\"2021-09-08T12:57:04Z\",\"lastUpdated\":\"2021-09-08T12:57:04Z\"}]}")
+        );
+
+        mock.when(
+                request()
+                        .withMethod("POST")
+                        .withPath("/compute-envs")
+                        .withBody(json("""
+                                {
+                                    "computeEnv": {
+                                        "name": "my-aws-cloud-sched-ar",
+                                        "platform": "aws-cloud",
+                                        "config": {
+                                            "workDir": "s3://my-bucket",
+                                            "region": "eu-west-1",
+                                            "fusion2Enabled": true,
+                                            "waveEnabled": true,
+                                            "schedEnabled": true,
+                                            "schedConfig": {
+                                                "additionalRegions": [
+                                                    { "region": "eu-west-2" },
+                                                    {
+                                                        "region": "eu-central-1",
+                                                        "network": {
+                                                            "vpcId": "vpc-0abc",
+                                                            "subnetIds": ["subnet-a", "subnet-b"],
+                                                            "securityGroups": ["sg-1"]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "credentialsId": "6XfOhoztUq6de3Dw3X9LSb"
+                                    }
+                                }""")),
+                exactly(1)
+        ).respond(
+                response()
+                        .withStatusCode(200)
+                        .withContentType(MediaType.APPLICATION_JSON)
+                        .withBody("{\"computeEnvId\":\"isnEDBLvHDAIteOEF44ow\"}")
+        );
+
+        // when
+        ExecOut out = exec(mock, "compute-envs", "add", "aws-cloud",
+                "-n", "my-aws-cloud-sched-ar",
+                "--work-dir", "s3://my-bucket",
+                "-r", "eu-west-1",
+                "--sched-enabled",
+                "--sched-additional-region", "eu-west-2",
+                "--sched-additional-region", "eu-central-1,vpc-id=vpc-0abc,subnet-ids=subnet-a,subnet-b,security-groups=sg-1"
+        );
+
+        // then
+        var expected = new ComputeEnvAdded("aws-cloud", "isnEDBLvHDAIteOEF44ow", "my-aws-cloud-sched-ar", null, USER_WORKSPACE_NAME);
+        assertEquals("", out.stdErr);
+        assertEquals(0, out.exitCode);
+        assertEquals(expected.toString(), out.stdOut);
+    }
+
+    @Test
+    void testAddWithSchedAdditionalRegionNetworkOnlySendsGivenFields(MockServerClient mock) throws IOException {
+        mock.reset();
+
+        // given
+        mock.when(
+                request()
+                        .withMethod("GET")
+                        .withPath("/credentials")
+                        .withQueryStringParameter("platformId", "aws-cloud"),
+                exactly(1)
+        ).respond(
+                response()
+                        .withStatusCode(200)
+                        .withContentType(MediaType.APPLICATION_JSON)
+                        .withBody("{\"credentials\":[{\"id\":\"6XfOhoztUq6de3Dw3X9LSb\",\"name\":\"aws\",\"description\":null,\"discriminator\":\"aws\",\"baseUrl\":null,\"category\":null,\"deleted\":null,\"lastUsed\":\"2021-09-08T18:20:46Z\",\"dateCreated\":\"2021-09-08T12:57:04Z\",\"lastUpdated\":\"2021-09-08T12:57:04Z\"}]}")
+        );
+
+        mock.when(
+                request()
+                        .withMethod("POST")
+                        .withPath("/compute-envs")
+                        .withBody(json("""
+                                {
+                                    "computeEnv": {
+                                        "name": "my-aws-cloud-sched-ar-subnets",
+                                        "platform": "aws-cloud",
+                                        "config": {
+                                            "workDir": "s3://my-bucket",
+                                            "region": "eu-west-1",
+                                            "schedEnabled": true,
+                                            "schedConfig": {
+                                                "additionalRegions": [
+                                                    {
+                                                        "region": "eu-west-2",
+                                                        "network": { "subnetIds": ["subnet-x"] }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "credentialsId": "6XfOhoztUq6de3Dw3X9LSb"
+                                    }
+                                }""")),
+                exactly(1)
+        ).respond(
+                response()
+                        .withStatusCode(200)
+                        .withContentType(MediaType.APPLICATION_JSON)
+                        .withBody("{\"computeEnvId\":\"isnEDBLvHDAIteOEF44ow\"}")
+        );
+
+        // when
+        ExecOut out = exec(mock, "compute-envs", "add", "aws-cloud",
+                "-n", "my-aws-cloud-sched-ar-subnets",
+                "--work-dir", "s3://my-bucket",
+                "-r", "eu-west-1",
+                "--sched-enabled",
+                "--sched-additional-region", "region=eu-west-2,subnet-ids=subnet-x"
+        );
+
+        // then
+        assertEquals("", out.stdErr);
+        assertEquals(0, out.exitCode);
+
+        // network keys that were not given must not be sent, not even as null
+        String body = mock.retrieveRecordedRequests(request().withMethod("POST").withPath("/compute-envs"))[0].getBodyAsString();
+        assertFalse(body.contains("vpcId"), body);
+        assertFalse(body.contains("securityGroups"), body);
+    }
+
+    @Test
+    void testAddWithoutSchedAdditionalRegionsDoesNotSendThem(MockServerClient mock) throws IOException {
+        mock.reset();
+
+        // given
+        mock.when(
+                request()
+                        .withMethod("GET")
+                        .withPath("/credentials")
+                        .withQueryStringParameter("platformId", "aws-cloud"),
+                exactly(1)
+        ).respond(
+                response()
+                        .withStatusCode(200)
+                        .withContentType(MediaType.APPLICATION_JSON)
+                        .withBody("{\"credentials\":[{\"id\":\"6XfOhoztUq6de3Dw3X9LSb\",\"name\":\"aws\",\"description\":null,\"discriminator\":\"aws\",\"baseUrl\":null,\"category\":null,\"deleted\":null,\"lastUsed\":\"2021-09-08T18:20:46Z\",\"dateCreated\":\"2021-09-08T12:57:04Z\",\"lastUpdated\":\"2021-09-08T12:57:04Z\"}]}")
+        );
+
+        mock.when(
+                request()
+                        .withMethod("POST")
+                        .withPath("/compute-envs"),
+                exactly(1)
+        ).respond(
+                response()
+                        .withStatusCode(200)
+                        .withContentType(MediaType.APPLICATION_JSON)
+                        .withBody("{\"computeEnvId\":\"isnEDBLvHDAIteOEF44ow\"}")
+        );
+
+        // when
+        ExecOut out = exec(mock, "compute-envs", "add", "aws-cloud",
+                "-n", "my-aws-cloud-sched-no-ar",
+                "--work-dir", "s3://my-bucket",
+                "-r", "eu-west-1",
+                "--sched-enabled",
+                "--provisioning-model", "SPOT"
+        );
+
+        // then
+        assertEquals("", out.stdErr);
+        assertEquals(0, out.exitCode);
+        String body = mock.retrieveRecordedRequests(request().withMethod("POST").withPath("/compute-envs"))[0].getBodyAsString();
+        assertFalse(body.contains("additionalRegions"), body);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "",
+            "vpc-id=vpc-1",
+            "eu-west-2,region=eu-west-3",
+            "eu-west-2,vpc-id=vpc-1,vpc-id=vpc-2",
+            "eu-west-2,zone=a",
+            "eu-west-2,vpc-id=",
+            "eu-west-2,vpc-id=vpc-1,vpc-2",
+            "eu-west-2,subnet-ids=subnet-a,,subnet-b"
+    })
+    void testAddWithInvalidSchedAdditionalRegion(String value, MockServerClient mock) {
+        mock.reset();
+
+        // when
+        ExecOut out = exec(mock, "compute-envs", "add", "aws-cloud",
+                "-n", "my-aws-cloud-sched-bad-ar",
+                "--work-dir", "s3://my-bucket",
+                "-r", "eu-west-1",
+                "--sched-enabled",
+                "--sched-additional-region", value
+        );
+
+        // then
+        assertEquals("", out.stdOut);
+        assertTrue(out.exitCode != 0);
+        assertTrue(out.stdErr.contains("--sched-additional-region"), out.stdErr);
     }
 }

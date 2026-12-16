@@ -21,11 +21,18 @@ import io.seqera.tower.cli.exceptions.TowerRuntimeException;
 import io.seqera.tower.model.AwsCloudConfig;
 import io.seqera.tower.model.ComputeEnvComputeConfig.PlatformEnum;
 import io.seqera.tower.model.SchedConfig;
+import io.seqera.tower.model.SchedConfigAdditionalRegion;
+import io.seqera.tower.model.SchedConfigNetwork;
 import picocli.CommandLine.ArgGroup;
+import picocli.CommandLine.ITypeConverter;
 import picocli.CommandLine.Option;
+import picocli.CommandLine.TypeConversionException;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class AwsCloudPlatform extends AbstractPlatform<AwsCloudConfig> {
 
@@ -76,6 +83,10 @@ public class AwsCloudPlatform extends AbstractPlatform<AwsCloudConfig> {
             }
             if (sched.machineTypes != null) {
                 schedConfig.machineTypes(sched.machineTypes);
+            }
+            // additionalRegions is JsonNullable: setting null would send an explicit null.
+            if (sched.additionalRegions != null) {
+                schedConfig.additionalRegions(sched.additionalRegions);
             }
             config.schedConfig(schedConfig);
         }
@@ -130,6 +141,106 @@ public class AwsCloudPlatform extends AbstractPlatform<AwsCloudConfig> {
 
         @Option(names = {"--sched-machine-types"}, description = "EC2 instance types for compute nodes managed by the Seqera scheduler. Comma-separated list (e.g., m5.xlarge,c5.2xlarge). Leave empty to let the scheduler select the most cost-effective types.", split = ",")
         public List<String> machineTypes;
+
+        @Option(names = {"--sched-additional-region"}, paramLabel = "<region>[,<key>=<value>...]", converter = AdditionalRegionConverter.class, description = "Region besides the compute environment region where the Seqera scheduler may run tasks. Repeat the option for each region. The region must be on the same continent as the compute environment region. Optionally follow it with the network its instances use there: vpc-id, subnet-ids (from a single VPC) and security-groups, e.g. eu-west-2,subnet-ids=subnet-a,subnet-b,security-groups=sg-1. Without a network the default VPC of the region is used; without security groups the scheduler creates an egress-only one.")
+        public List<SchedConfigAdditionalRegion> additionalRegions;
+    }
+
+    /**
+     * Parses one {@code --sched-additional-region} value: comma-separated tokens where the first may be the bare
+     * region and every other token is {@code key=value}. A token without {@code =} after a list key
+     * ({@code subnet-ids}, {@code security-groups}) adds another item to that list, so lists read like the other
+     * comma-separated options of the command.
+     */
+    public static class AdditionalRegionConverter implements ITypeConverter<SchedConfigAdditionalRegion> {
+
+        static final String REGION = "region";
+        static final String VPC_ID = "vpc-id";
+        static final String SUBNET_IDS = "subnet-ids";
+        static final String SECURITY_GROUPS = "security-groups";
+
+        @Override
+        public SchedConfigAdditionalRegion convert(String value) {
+            String region = null;
+            String vpcId = null;
+            List<String> subnetIds = null;
+            List<String> securityGroups = null;
+            Set<String> seen = new HashSet<>();
+            String listKey = null;
+
+            String[] tokens = value.split(",", -1);
+            for (int i = 0; i < tokens.length; i++) {
+                String token = tokens[i].trim();
+                int eq = token.indexOf('=');
+                String key;
+                String item;
+                if (eq < 0) {
+                    if (token.isEmpty()) {
+                        throw invalid(value, "it has an empty item");
+                    }
+                    if (i == 0) {
+                        key = REGION;
+                    } else if (listKey != null) {
+                        key = listKey;
+                    } else {
+                        throw invalid(value, "'" + token + "' is not a key=value pair");
+                    }
+                    item = token;
+                } else {
+                    key = token.substring(0, eq).trim();
+                    item = token.substring(eq + 1).trim();
+                    if (item.isEmpty()) {
+                        throw invalid(value, "'" + key + "' has no value");
+                    }
+                    if (!seen.add(key)) {
+                        throw invalid(value, "'" + key + "' is given more than once");
+                    }
+                }
+
+                listKey = null;
+                switch (key) {
+                    case REGION:
+                        // A bare first token is the region too, so a later region=... counts as a repeat.
+                        seen.add(REGION);
+                        region = item;
+                        break;
+                    case VPC_ID:
+                        vpcId = item;
+                        break;
+                    case SUBNET_IDS:
+                        if (subnetIds == null) subnetIds = new ArrayList<>();
+                        subnetIds.add(item);
+                        listKey = SUBNET_IDS;
+                        break;
+                    case SECURITY_GROUPS:
+                        if (securityGroups == null) securityGroups = new ArrayList<>();
+                        securityGroups.add(item);
+                        listKey = SECURITY_GROUPS;
+                        break;
+                    default:
+                        throw invalid(value, "'" + key + "' is not a known key; use " + REGION + ", " + VPC_ID + ", " + SUBNET_IDS + " or " + SECURITY_GROUPS);
+                }
+            }
+
+            if (region == null) {
+                throw invalid(value, "it does not name a region");
+            }
+
+            SchedConfigAdditionalRegion additionalRegion = new SchedConfigAdditionalRegion().region(region);
+            if (vpcId != null || subnetIds != null || securityGroups != null) {
+                // The network fields are JsonNullable: set only the given ones so no explicit null is sent.
+                SchedConfigNetwork network = new SchedConfigNetwork();
+                if (vpcId != null) network.vpcId(vpcId);
+                if (subnetIds != null) network.subnetIds(subnetIds);
+                if (securityGroups != null) network.securityGroups(securityGroups);
+                additionalRegion.network(network);
+            }
+            return additionalRegion;
+        }
+
+        private static TypeConversionException invalid(String value, String reason) {
+            return new TypeConversionException("Invalid additional region '" + value + "': " + reason + ".");
+        }
     }
 
     public static class AdvancedOptions {
