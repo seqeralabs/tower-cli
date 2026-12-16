@@ -71,6 +71,7 @@ public abstract class AbstractAddCmd extends AbstractActionsCmd {
         String workDirValue = opts.workDir != null ? opts.workDir : ce.getConfig() != null ? ce.getConfig().getWorkDir() : null;
         String preRunScriptValue = opts.preRunScript != null ? FilesHelper.readString(opts.preRunScript) : ce.getConfig() != null ? ce.getConfig().getPreRunScript() : null;
         String postRunScriptValue = opts.postRunScript != null ? FilesHelper.readString(opts.postRunScript) : ce.getConfig() != null ? ce.getConfig().getPostRunScript() : null;
+        String configValue = opts.config != null ? FilesHelper.readString(opts.config) : ce.getConfig() != null ? ce.getConfig().getNextflowConfig() : null;
 
 
         WorkflowLaunchRequest workflowLaunchRequest = new WorkflowLaunchRequest();
@@ -82,7 +83,7 @@ public abstract class AbstractAddCmd extends AbstractActionsCmd {
                 .paramsText(FilesHelper.readString(opts.paramsFile))
 
                 // Advanced options
-                .configText(FilesHelper.readString(opts.config))
+                .configText(configValue)
                 .towerConfig(FilesHelper.readString(opts.towerConfig))
                 .preRunScript(preRunScriptValue)
                 .postRunScript(postRunScriptValue)
