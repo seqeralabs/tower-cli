@@ -17,5 +17,5 @@
 package io.seqera.tower.cli.commands.runs.download.enums;
 
 public enum RunDownloadFileType {
-    stdout, log, timeline, stderr
+    stdout, log, timeline, stderr, fusion, tracer, snapshots
 }
