@@ -27,6 +27,7 @@ import io.seqera.tower.cli.shared.WorkflowMetadata;
 import io.seqera.tower.cli.utils.JsonHelper;
 import io.seqera.tower.cli.utils.SilentPrintWriter;
 import io.seqera.tower.cli.utils.TarFileHelper;
+import io.seqera.tower.cli.utils.TaskLogFiles;
 import io.seqera.tower.model.DescribeTaskResponse;
 import io.seqera.tower.model.DescribeWorkflowLaunchResponse;
 import io.seqera.tower.model.DescribeWorkflowResponse;
@@ -49,8 +50,6 @@ import java.io.PrintWriter;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 @Command(
@@ -70,7 +69,7 @@ public class DumpCmd extends AbstractRunsCmd {
     @Option(names = {"--add-task-logs"}, description = "Include individual task log files (stdout, stderr, .command.log) in the archive. Useful for detailed task-level troubleshooting.")
     public boolean addTaskLogs;
 
-    @Option(names = {"--add-fusion-logs"}, description = "Include Fusion file system logs for tasks. Only applicable when workflow uses Fusion for cloud storage access.")
+    @Option(names = {"--add-fusion-logs"}, description = "Include the Fusion logs of each task: the Fusion log (.fusion.log, or .fusion.log.gz when Fusion compressed it), the tracer log (.fusion/tracer.log) and the Fusion Snapshots log (.fusion/snapshots.log), when present. Downloads up to three files per task. Only applicable when the workflow uses Fusion.")
     public boolean addFusionLogs;
 
     @Option(names = {"--only-failed"}, description = "Include only failed tasks in the dump. Reduces archive size by excluding successful task logs.")
@@ -269,7 +268,9 @@ public class DumpCmd extends AbstractRunsCmd {
             }
 
             if (addFusionLogs) {
-                addTaskLog(tar, task.getTaskId(), ".fusion.log", workspaceId, workflowId);
+                for (String fusionLog : TaskLogFiles.FUSION_LOGS) {
+                    addTaskLog(tar, task.getTaskId(), fusionLog, workspaceId, workflowId);
+                }
             }
         }
     }
@@ -293,8 +294,13 @@ public class DumpCmd extends AbstractRunsCmd {
         try {
 
             ApiResponse<File> response = workflowsApi().downloadWorkflowTaskLogWithHttpInfo(workflowId, taskId, logName, workspaceId);
+            // On Azure, Platform reads a missing file as an empty one. Fusion never publishes an empty log
+            File data = response.getData();
+            if (TaskLogFiles.FUSION_LOGS.contains(logName) && (data == null || data.length() == 0)) {
+                return;
+            }
             // Platform returns a log that was compressed in the work dir (e.g. .fusion.log.gz) as application/gzip
-            String entryName = isGzip(response) && !logName.endsWith(".gz") ? logName + ".gz" : logName;
+            String entryName = TaskLogFiles.isGzip(response) && !logName.endsWith(".gz") ? logName + ".gz" : logName;
             String fileName = String.format("tasks/%d/%s", taskId, entryName);
             tar.add(fileName, response.getData());
 
@@ -305,17 +311,6 @@ public class DumpCmd extends AbstractRunsCmd {
                 throw e;
             }
         }
-    }
-
-    private static boolean isGzip(ApiResponse<?> response) {
-        Map<String, List<String>> headers = response.getHeaders();
-        if (headers == null) {
-            return false;
-        }
-        return headers.entrySet().stream()
-                .filter(e -> "content-type".equalsIgnoreCase(e.getKey()) && e.getValue() != null)
-                .flatMap(e -> e.getValue().stream())
-                .anyMatch(value -> value != null && value.trim().toLowerCase(Locale.ROOT).startsWith("application/gzip"));
     }
 
     private DescribeWorkflowResponse getWorkflowDescription(Long workspaceId) throws ApiException {
