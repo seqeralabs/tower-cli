@@ -83,6 +83,9 @@ public class DumpCmd extends AbstractRunsCmd {
 
     private PrintWriter progress;
 
+    /** Task files Platform refused as not served, reported once each. */
+    private final java.util.Set<String> notServed = new java.util.HashSet<>();
+
     // cached responses
     private DescribeWorkflowResponse workflowDescription;
     private DescribeWorkflowLaunchResponse workflowLaunch;
@@ -127,7 +130,7 @@ public class DumpCmd extends AbstractRunsCmd {
                 progress.println(ansi("\t- No data collected, skipping")); // nextflow-run workflows doesn't upload log
             }
 
-            collectWorkflowTaskLogs(tar, wspId); // tasks/{taskId}/.command.[out,err,log], .fusion.log
+            collectWorkflowTaskLogs(tar, wspId); // tasks/{taskId}/.command.[out,err,log], .fusion.log, .fusion/[tracer,snapshots].log
 
         } // blocks until data is written to tar file, or timeout
 
@@ -299,16 +302,20 @@ public class DumpCmd extends AbstractRunsCmd {
             if (TaskLogFiles.FUSION_LOGS.contains(logName) && (data == null || data.length() == 0)) {
                 return;
             }
-            // Platform returns a log that was compressed in the work dir (e.g. .fusion.log.gz) as application/gzip
-            String entryName = TaskLogFiles.isGzip(response) && !logName.endsWith(".gz") ? logName + ".gz" : logName;
+            // Platform returns a log that was compressed in the work dir (e.g. .fusion.log.gz) as is: its first bytes tell
+            String entryName = TaskLogFiles.isGzip(response, data) && !logName.endsWith(".gz") ? logName + ".gz" : logName;
             String fileName = String.format("tasks/%d/%s", taskId, entryName);
             tar.add(fileName, response.getData());
 
         } catch (ApiException e) {
             // Ignore error 404 that means that the file is no longer available
-            // Ignore error 400 that means that the run was launch using Nextflow CLI
+            // Ignore error 400 that means that the run was launch using Nextflow CLI, or a file Platform can't read
             if (e.getCode() != 404 && e.getCode() != 400) {
                 throw e;
+            }
+            // A Platform that does not serve the tracer and snapshots logs yet refuses them for every task: say it once
+            if (TaskLogFiles.isNotServed(e) && notServed.add(logName)) {
+                progress.println(ansi(String.format("\t- %s skipped: this Platform version does not serve it yet", logName)));
             }
         }
     }

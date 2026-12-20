@@ -97,8 +97,12 @@ public class DownloadCmd extends AbstractRunsCmd {
             response = workflowsApi().downloadWorkflowTaskLogWithHttpInfo(parentCommand.id, task, fileName, wspId);
         } catch (ApiException e) {
             // 404: the task has no such file (e.g. tracer or snapshots off, or not a Fusion task). 400: a Platform
-            // that does not serve this file yet, a run launched with the Nextflow CLI, or an unknown task, which
-            // Platform's message tells apart
+            // that does not serve this file yet (the tracer and snapshots logs need seqeralabs/platform#14377), a run
+            // launched with the Nextflow CLI, an unknown task, or a file that cannot be read (a storage permission
+            // error, an archived object); Platform's message tells them apart
+            if (e.getCode() == 400 && TaskLogFiles.isNotServed(e)) {
+                throw new TowerException(String.format("The %s is not available for task %d: this Platform version does not serve %s yet", describe(type), task, fileName));
+            }
             if (e.getCode() == 404 || e.getCode() == 400) {
                 throw new TowerException(notAvailable(e));
             }

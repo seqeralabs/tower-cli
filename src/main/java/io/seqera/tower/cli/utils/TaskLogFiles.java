@@ -16,7 +16,9 @@
 
 package io.seqera.tower.cli.utils;
 
+import io.seqera.tower.ApiException;
 import io.seqera.tower.ApiResponse;
+import io.seqera.tower.cli.exceptions.TowerException;
 
 import java.io.File;
 import java.io.IOException;
@@ -48,11 +50,15 @@ public final class TaskLogFiles {
     private TaskLogFiles() {
     }
 
+    /** Platform's message for a task file it does not serve, as a Platform before seqeralabs/platform#14377 answers for the tracer and snapshots logs. */
+    public static final String NOT_SERVED_MESSAGE = "Invalid task file output";
+
     /**
-     * @return whether Platform served the file gzip-compressed, by its content type or, failing that, its first bytes
+     * @return whether the downloaded file is gzip-compressed: its first bytes decide, so a mislabelled response is
+     * read as what it holds; the content type only when there is no file to read
      */
     public static boolean isGzip(ApiResponse<?> response, File file) throws IOException {
-        return isGzip(response) || hasGzipMagic(file);
+        return file != null ? hasGzipMagic(file) : isGzip(response);
     }
 
     /**
@@ -67,6 +73,11 @@ public final class TaskLogFiles {
                 .filter(e -> "content-type".equalsIgnoreCase(e.getKey()) && e.getValue() != null)
                 .flatMap(e -> e.getValue().stream())
                 .anyMatch(value -> value != null && value.trim().toLowerCase(Locale.ROOT).startsWith("application/gzip"));
+    }
+
+    /** @return whether Platform refused a task file because it does not serve it (see {@link #NOT_SERVED_MESSAGE}) */
+    public static boolean isNotServed(ApiException e) {
+        return e.getCode() == 400 && e.getResponseBody() != null && e.getResponseBody().contains(NOT_SERVED_MESSAGE);
     }
 
     private static boolean hasGzipMagic(File file) throws IOException {
@@ -84,14 +95,19 @@ public final class TaskLogFiles {
      * @param file the compressed file, deleted once decompressed
      * @return a new temporary file holding the decompressed content
      */
-    public static File gunzip(File file) throws IOException {
+    public static File gunzip(File file) throws IOException, ApiException {
         File plain = Files.createTempFile("tw-task-log-", ".txt").toFile();
         plain.deleteOnExit();
         try (InputStream in = new GZIPInputStream(Files.newInputStream(file.toPath()));
              OutputStream out = Files.newOutputStream(plain.toPath())) {
             in.transferTo(out);
+        } catch (IOException e) {
+            // a truncated or corrupt gzip file: say so instead of a raw ZipException/EOFException
+            Files.deleteIfExists(plain.toPath());
+            throw new TowerException(String.format("The file is gzip-compressed but could not be decompressed: %s", e.getMessage()));
+        } finally {
+            Files.deleteIfExists(file.toPath());
         }
-        Files.deleteIfExists(file.toPath());
         return plain;
     }
 }
