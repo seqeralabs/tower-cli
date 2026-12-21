@@ -57,7 +57,9 @@ import io.seqera.tower.model.WorkflowDescribeResponseDto;
 import io.seqera.tower.model.WorkflowMetrics;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockserver.client.MockServerClient;
 import org.mockserver.matchers.MatchType;
 import org.mockserver.matchers.Times;
@@ -75,6 +77,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
@@ -924,6 +927,198 @@ class RunsCmdTest extends BaseCmdTest {
         assertEquals(0, out.exitCode);
     }
 
+    @Test
+    void testDownloadTaskFusionLogCompressed(MockServerClient mock) throws IOException {
+        byte[] plainLog = "fusion log line 1\nfusion log line 2\n".getBytes(StandardCharsets.UTF_8);
+        var gzipped = new ByteArrayOutputStream();
+        try (var gz = new GZIPOutputStream(gzipped)) {
+            gz.write(plainLog);
+        }
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/5dAZoXrcmZXRO4/download/5")
+                        .withQueryStringParameter("fileName", ".fusion.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody(gzipped.toByteArray()).withContentType(MediaType.parse("application/gzip"))
+        );
+
+        ExecOut out = exec(mock, "runs", "view", "-i", "5dAZoXrcmZXRO4", "download", "-t", "5", "--type", "fusion");
+        assertEquals("", out.stdErr);
+        assertEquals(new String(plainLog, StandardCharsets.UTF_8), out.stdOut);
+        assertEquals(0, out.exitCode);
+    }
+
+    @Test
+    void testDownloadTaskFusionLogPlain(MockServerClient mock) {
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/5dAZoXrcmZXRO4/download/5")
+                        .withQueryStringParameter("fileName", ".fusion.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody("plain fusion log\n").withContentType(MediaType.TEXT_PLAIN)
+        );
+
+        ExecOut out = exec(mock, "runs", "view", "-i", "5dAZoXrcmZXRO4", "download", "-t", "5", "--type", "fusion");
+        assertEquals("", out.stdErr);
+        assertEquals("plain fusion log\n", out.stdOut);
+        assertEquals(0, out.exitCode);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"tracer, .fusion/tracer.log", "snapshots, .fusion/snapshots.log"})
+    void testDownloadTaskFusionSideLogs(String type, String fileName, MockServerClient mock) {
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/5dAZoXrcmZXRO4/download/5")
+                        .withQueryStringParameter("fileName", fileName), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody(type + " log\n").withContentType(MediaType.TEXT_PLAIN)
+        );
+
+        ExecOut out = exec(mock, "runs", "view", "-i", "5dAZoXrcmZXRO4", "download", "-t", "5", "--type", type);
+        assertEquals("", out.stdErr);
+        assertEquals(type + " log\n", out.stdOut);
+        assertEquals(0, out.exitCode);
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {400, 404})
+    void testDownloadTaskFusionLogNotAvailable(int status, MockServerClient mock) {
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/5dAZoXrcmZXRO4/download/5")
+                        .withQueryStringParameter("fileName", ".fusion/snapshots.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(status)
+        );
+
+        ExecOut out = exec(mock, "runs", "view", "-i", "5dAZoXrcmZXRO4", "download", "-t", "5", "--type", "snapshots");
+        assertEquals(errorMessage(out.app, new TowerException("The Fusion Snapshots log is not available for task 5")), out.stdErr);
+        assertEquals("", out.stdOut);
+        assertEquals(1, out.exitCode);
+    }
+
+    @Test
+    void testDownloadTaskFusionLogUnknownTask(MockServerClient mock) {
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/5dAZoXrcmZXRO4/download/999")
+                        .withQueryStringParameter("fileName", ".fusion.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(400).withBody("{\"message\":\"Unknown output for taskId: 999 and workflowId: 5dAZoXrcmZXRO4\"}").withContentType(MediaType.APPLICATION_JSON)
+        );
+
+        ExecOut out = exec(mock, "runs", "view", "-i", "5dAZoXrcmZXRO4", "download", "-t", "999", "--type", "fusion");
+        assertEquals(errorMessage(out.app, new TowerException("The Fusion log is not available for task 999 (Unknown output for taskId: 999 and workflowId: 5dAZoXrcmZXRO4)")), out.stdErr);
+        assertEquals("", out.stdOut);
+        assertEquals(1, out.exitCode);
+    }
+
+    @Test
+    void testDownloadTaskFusionLogNotServed(MockServerClient mock) {
+        // a Platform before seqeralabs/platform#14377 does not serve the tracer and snapshots logs
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/5dAZoXrcmZXRO4/download/5")
+                        .withQueryStringParameter("fileName", ".fusion/tracer.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(400).withBody("{\"message\":\"Invalid task file output: .fusion/tracer.log\"}").withContentType(MediaType.APPLICATION_JSON)
+        );
+
+        ExecOut out = exec(mock, "runs", "view", "-i", "5dAZoXrcmZXRO4", "download", "-t", "5", "--type", "tracer");
+        assertEquals(errorMessage(out.app, new TowerException("The Fusion tracer log is not available for task 5: this Platform version does not serve .fusion/tracer.log yet")), out.stdErr);
+        assertEquals("", out.stdOut);
+        assertEquals(1, out.exitCode);
+    }
+
+    @Test
+    void testDownloadTaskFusionLogMislabelledAsGzip(MockServerClient mock) {
+        // the first bytes decide: a plain log served as application/gzip is returned as is
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/5dAZoXrcmZXRO4/download/5")
+                        .withQueryStringParameter("fileName", ".fusion.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody("plain fusion log\n").withContentType(MediaType.parse("application/gzip"))
+        );
+
+        ExecOut out = exec(mock, "runs", "view", "-i", "5dAZoXrcmZXRO4", "download", "-t", "5", "--type", "fusion");
+        assertEquals("", out.stdErr);
+        assertEquals("plain fusion log\n", out.stdOut);
+        assertEquals(0, out.exitCode);
+    }
+
+    @Test
+    void testDownloadTaskFusionLogCorruptGzip(MockServerClient mock) throws IOException {
+        var gzipped = new ByteArrayOutputStream();
+        try (var gz = new GZIPOutputStream(gzipped)) {
+            gz.write("compressed fusion log\n".repeat(1000).getBytes(StandardCharsets.UTF_8));
+        }
+        byte[] truncated = Arrays.copyOf(gzipped.toByteArray(), 30);
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/5dAZoXrcmZXRO4/download/5")
+                        .withQueryStringParameter("fileName", ".fusion.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody(truncated).withContentType(MediaType.parse("application/gzip"))
+        );
+
+        ExecOut out = exec(mock, "runs", "view", "-i", "5dAZoXrcmZXRO4", "download", "-t", "5", "--type", "fusion");
+        assertTrue(out.stdErr.contains("The file is gzip-compressed but could not be decompressed"), out.stdErr);
+        assertEquals("", out.stdOut);
+        assertEquals(1, out.exitCode);
+    }
+
+    @Test
+    void testDownloadTaskFusionLogEmptyOnAzure(MockServerClient mock) {
+        // Platform reads a missing Azure blob as an empty stream
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/5dAZoXrcmZXRO4/download/5")
+                        .withQueryStringParameter("fileName", ".fusion/tracer.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withContentType(MediaType.TEXT_PLAIN)
+        );
+
+        ExecOut out = exec(mock, "runs", "view", "-i", "5dAZoXrcmZXRO4", "download", "-t", "5", "--type", "tracer");
+        assertEquals(errorMessage(out.app, new TowerException("The Fusion tracer log is not available for task 5")), out.stdErr);
+        assertEquals("", out.stdOut);
+        assertEquals(1, out.exitCode);
+    }
+
+    @Test
+    void testDownloadTaskFusionLogGzipWithoutContentType(MockServerClient mock) throws IOException {
+        var gzipped = new ByteArrayOutputStream();
+        try (var gz = new GZIPOutputStream(gzipped)) {
+            gz.write("compressed fusion log\n".getBytes(StandardCharsets.UTF_8));
+        }
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/5dAZoXrcmZXRO4/download/5")
+                        .withQueryStringParameter("fileName", ".fusion.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody(gzipped.toByteArray()).withContentType(MediaType.APPLICATION_BINARY)
+        );
+
+        ExecOut out = exec(mock, "runs", "view", "-i", "5dAZoXrcmZXRO4", "download", "-t", "5", "--type", "fusion");
+        assertEquals("", out.stdErr);
+        assertEquals("compressed fusion log\n", out.stdOut);
+        assertEquals(0, out.exitCode);
+    }
+
+    @Test
+    void testDownloadTaskFusionLogJson(MockServerClient mock) throws IOException {
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/5dAZoXrcmZXRO4/download/5")
+                        .withQueryStringParameter("fileName", ".fusion.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody("plain fusion log\n").withContentType(MediaType.TEXT_PLAIN)
+        );
+
+        ExecOut out = exec(OutputType.json, mock, "runs", "view", "-i", "5dAZoXrcmZXRO4", "download", "-t", "5", "--type", "fusion");
+        assertEquals("", out.stdErr);
+        assertEquals("plain fusion log\n", JsonHelper.parseJson(out.stdOut, Map.class).get("fusion"));
+        assertEquals(0, out.exitCode);
+    }
+
+    @Test
+    void testDownloadFusionLogWithoutTask(MockServerClient mock) {
+        ExecOut out = exec(mock, "runs", "view", "-i", "5dAZoXrcmZXRO4", "download", "--type", "tracer");
+        assertEquals(errorMessage(out.app, new TowerException("The Fusion tracer log is only available for tasks: use -t <task_id>")), out.stdErr);
+        assertEquals("", out.stdOut);
+        assertEquals(1, out.exitCode);
+    }
+
     @ParameterizedTest
     @EnumSource(OutputType.class)
     void testLog(OutputType format, MockServerClient mock) {
@@ -1096,6 +1291,40 @@ class RunsCmdTest extends BaseCmdTest {
     }
 
     @Test
+    void testDumpRunsFusionLogsNotServed(MockServerClient mock) throws IOException {
+
+        String workflowRunId = "5mDfiUtqyptDib";
+        mockDumpRequests(mock, workflowRunId);
+
+        for (int task = 1; task <= 2; task++) {
+            mock.when(
+                    request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/download/" + task)
+                            .withQueryStringParameter("fileName", ".fusion.log"), exactly(1)
+            ).respond(
+                    response().withStatusCode(200).withBody("fusion log\n").withContentType(MediaType.TEXT_PLAIN)
+            );
+            for (String log : List.of(".fusion/tracer.log", ".fusion/snapshots.log")) {
+                mock.when(
+                        request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/download/" + task)
+                                .withQueryStringParameter("fileName", log), exactly(1)
+                ).respond(
+                        response().withStatusCode(400).withBody("{\"message\":\"Invalid task file output: " + log + "\"}").withContentType(MediaType.APPLICATION_JSON)
+                );
+            }
+        }
+
+        File file = new File(tempFile("", "test-dump-runs-not-served", ".tar.gz"));
+        ExecOut out = exec(mock, "runs", "dump", "-i", workflowRunId, "-o", file.getAbsolutePath(), "--add-fusion-logs");
+        assertEquals("", out.stdErr);
+        assertEquals(0, out.exitCode);
+        // said once per file, not once per task
+        assertEquals(1, out.stdOut.split(Pattern.quote(".fusion/tracer.log skipped: this Platform version does not serve it yet"), -1).length - 1);
+        assertEquals(1, out.stdOut.split(Pattern.quote(".fusion/snapshots.log skipped: this Platform version does not serve it yet"), -1).length - 1);
+        assertArrayEquals("fusion log\n".getBytes(StandardCharsets.UTF_8), TarFileHelper.readContentFile(file.toPath(), "tasks/1/.fusion.log").orElseThrow());
+        assertTrue(TarFileHelper.readContentFile(file.toPath(), "tasks/1/.fusion/tracer.log").isEmpty());
+    }
+
+    @Test
     void testDumpRunsFusionLogs(MockServerClient mock) throws IOException {
 
         String workflowRunId = "5mDfiUtqyptDib";
@@ -1122,6 +1351,27 @@ class RunsCmdTest extends BaseCmdTest {
                 response().withStatusCode(200).withBody(plainLog).withContentType(MediaType.APPLICATION_BINARY)
         );
 
+        // Task 1 also has the tracer and snapshots logs. Task 2 has neither: no tracer log on Azure (an empty 200,
+        // skipped) and no snapshots log (404, skipped)
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/download/2")
+                        .withQueryStringParameter("fileName", ".fusion/tracer.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withContentType(MediaType.TEXT_PLAIN)
+        );
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/download/1")
+                        .withQueryStringParameter("fileName", ".fusion/tracer.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody("tracer log\n").withContentType(MediaType.TEXT_PLAIN)
+        );
+        mock.when(
+                request().withMethod("GET").withPath("/workflow/" + workflowRunId + "/download/1")
+                        .withQueryStringParameter("fileName", ".fusion/snapshots.log"), exactly(1)
+        ).respond(
+                response().withStatusCode(200).withBody("snapshots log\n").withContentType(MediaType.TEXT_PLAIN)
+        );
+
         File file = new File(tempFile("", "test-dump-runs-fusion", ".tar.gz"));
 
         ExecOut out = exec(mock, "runs", "dump", "-i", workflowRunId, "-o", file.getAbsolutePath(), "--add-fusion-logs", "--silent");
@@ -1141,6 +1391,12 @@ class RunsCmdTest extends BaseCmdTest {
         var plain = TarFileHelper.readContentFile(file.toPath(), "tasks/2/.fusion.log");
         assertTrue(plain.isPresent());
         assertArrayEquals(plainLog, plain.get());
+
+        // Tracer and snapshots logs, where the task has them
+        assertArrayEquals("tracer log\n".getBytes(StandardCharsets.UTF_8), TarFileHelper.readContentFile(file.toPath(), "tasks/1/.fusion/tracer.log").orElseThrow());
+        assertArrayEquals("snapshots log\n".getBytes(StandardCharsets.UTF_8), TarFileHelper.readContentFile(file.toPath(), "tasks/1/.fusion/snapshots.log").orElseThrow());
+        assertTrue(TarFileHelper.readContentFile(file.toPath(), "tasks/2/.fusion/tracer.log").isEmpty());
+        assertTrue(TarFileHelper.readContentFile(file.toPath(), "tasks/2/.fusion/snapshots.log").isEmpty());
     }
 
     private void mockDumpRequests(MockServerClient mock, String workflowRunId) {
