@@ -489,16 +489,16 @@ $ tw runs labels -i 5z4AMshti4g0GK test,rnaseq-demo
 Since Fusion 2.7, Fusion writes its messages to its own log files instead of the task's `.command.out` and `.command.err`: only Fusion errors still reach them. To read what Fusion did in a task (storage, I/O, snapshots), download its Fusion logs with `tw runs view download`, giving the task with `-t` and the log with `--type`:
 
 | `--type` | File | Present when |
-|---|---|---|
+| --- | --- | --- |
 | `fusion` | `.fusion.log` | The task ran with Fusion |
 | `tracer` | `.fusion/tracer.log` | The Fusion tracer is enabled (Fusion 2.7 or later) |
 | `snapshots` | `.fusion/snapshots.log` | Fusion Snapshots is enabled |
 
 The file is printed to standard output, so redirect it to keep it. A `.fusion.log` that Fusion compressed (stored as `.fusion.log.gz`) is decompressed for you.
 
-```console
-$ tw runs view -i 5z4AMshti4g0GK download -t 3 --type fusion > fusion.log
-$ tw runs view -i 5z4AMshti4g0GK download -t 3 --type tracer > tracer.log
+```bash
+tw runs view -i 5z4AMshti4g0GK download -t 3 --type fusion > fusion.log
+tw runs view -i 5z4AMshti4g0GK download -t 3 --type tracer > tracer.log
 ```
 
 When a task doesn't have the file (a task that didn't run with Fusion, the tracer or snapshots off), the command says the file is not available for that task. Platform serves the tracer and snapshots logs and a compressed `.fusion.log` only from Cloud cycle87; an older Platform reports that this Platform version does not serve the file yet.
@@ -522,8 +522,8 @@ $ tw runs dump -i 5z4AMshti4g0GK -o file.tar.gz
 
 Add `--add-task-logs` to include each task's `.command.out`, `.command.err` and `.command.log`. Add `--add-fusion-logs` to include each task's Fusion logs: `.fusion.log` (kept as `.fusion.log.gz` when Fusion compressed it), `.fusion/tracer.log` and `.fusion/snapshots.log`, when present. Since Fusion 2.7, Fusion messages are in these files rather than in the task's stdout or stderr, so add both options to troubleshoot a Fusion run. On a Platform version that doesn't serve the tracer and snapshots logs yet, the dump says so once per file and carries on.
 
-```console
-$ tw runs dump -i 5z4AMshti4g0GK -o file.tar.gz --add-task-logs --add-fusion-logs --only-failed
+```bash
+tw runs dump -i 5z4AMshti4g0GK -o file.tar.gz --add-task-logs --add-fusion-logs --only-failed
 ```
 
 ## Workspaces
