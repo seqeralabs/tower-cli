@@ -77,6 +77,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
@@ -1046,7 +1047,7 @@ class RunsCmdTest extends BaseCmdTest {
         try (var gz = new GZIPOutputStream(gzipped)) {
             gz.write("compressed fusion log\n".repeat(1000).getBytes(StandardCharsets.UTF_8));
         }
-        byte[] truncated = java.util.Arrays.copyOf(gzipped.toByteArray(), 30);
+        byte[] truncated = Arrays.copyOf(gzipped.toByteArray(), 30);
         mock.when(
                 request().withMethod("GET").withPath("/workflow/5dAZoXrcmZXRO4/download/5")
                         .withQueryStringParameter("fileName", ".fusion.log"), exactly(1)
@@ -1317,8 +1318,8 @@ class RunsCmdTest extends BaseCmdTest {
         assertEquals("", out.stdErr);
         assertEquals(0, out.exitCode);
         // said once per file, not once per task
-        assertEquals(1, out.stdOut.split(java.util.regex.Pattern.quote(".fusion/tracer.log skipped: this Platform version does not serve it yet"), -1).length - 1);
-        assertEquals(1, out.stdOut.split(java.util.regex.Pattern.quote(".fusion/snapshots.log skipped: this Platform version does not serve it yet"), -1).length - 1);
+        assertEquals(1, out.stdOut.split(Pattern.quote(".fusion/tracer.log skipped: this Platform version does not serve it yet"), -1).length - 1);
+        assertEquals(1, out.stdOut.split(Pattern.quote(".fusion/snapshots.log skipped: this Platform version does not serve it yet"), -1).length - 1);
         assertArrayEquals("fusion log\n".getBytes(StandardCharsets.UTF_8), TarFileHelper.readContentFile(file.toPath(), "tasks/1/.fusion.log").orElseThrow());
         assertTrue(TarFileHelper.readContentFile(file.toPath(), "tasks/1/.fusion/tracer.log").isEmpty());
     }

@@ -100,7 +100,7 @@ public class DownloadCmd extends AbstractRunsCmd {
             // that does not serve this file yet (the tracer and snapshots logs need seqeralabs/platform#14377), a run
             // launched with the Nextflow CLI, an unknown task, or a file that cannot be read (a storage permission
             // error, an archived object); Platform's message tells them apart
-            if (e.getCode() == 400 && TaskLogFiles.isNotServed(e)) {
+            if (TaskLogFiles.isNotServed(e)) {
                 throw new TowerException(String.format("The %s is not available for task %d: this Platform version does not serve %s yet", describe(type), task, fileName));
             }
             if (e.getCode() == 404 || e.getCode() == 400) {

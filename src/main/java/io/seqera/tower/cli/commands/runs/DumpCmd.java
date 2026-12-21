@@ -49,7 +49,9 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Command(
@@ -84,7 +86,7 @@ public class DumpCmd extends AbstractRunsCmd {
     private PrintWriter progress;
 
     /** Task files Platform refused as not served, reported once each. */
-    private final java.util.Set<String> notServed = new java.util.HashSet<>();
+    private final Set<String> notServed = new HashSet<>();
 
     // cached responses
     private DescribeWorkflowResponse workflowDescription;
