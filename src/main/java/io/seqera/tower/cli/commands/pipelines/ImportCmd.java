@@ -77,11 +77,13 @@ public class ImportCmd extends AbstractPipelinesCmd {
         String workDirValue = coalesce(launch.getWorkDir(), ce.getConfig().getWorkDir());
         String preRunScriptValue = coalesce(launch.getPreRunScript(), ce.getConfig().getPreRunScript());
         String postRunScriptValue = coalesce(launch.getPostRunScript(), ce.getConfig().getPostRunScript());
+        String configValue = coalesce(launch.getConfigText(), ce.getConfig().getNextflowConfig());
 
         launch.setComputeEnvId(ce.getId());
         launch.setWorkDir(workDirValue);
         launch.setPreRunScript(preRunScriptValue);
         launch.setPostRunScript(postRunScriptValue);
+        launch.setConfigText(configValue);
 
         if (overwrite) deletePipeline(name, wspId);
 

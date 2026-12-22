@@ -135,6 +135,7 @@ public class LaunchCmd extends AbstractRootCmd {
                 .workDir(ce.getConfig().getWorkDir())
                 .preRunScript(ce.getConfig().getPreRunScript())
                 .postRunScript(ce.getConfig().getPostRunScript())
+                .configText(ce.getConfig().getNextflowConfig())
         ), wspId, null);
     }
 
@@ -212,7 +213,12 @@ public class LaunchCmd extends AbstractRootCmd {
         }
 
         if (launchRequest.getComputeEnvId() == null) {
-            launchRequest.computeEnvId(primaryComputeEnv(wspId).getId());
+            ComputeEnvResponseDto ce = primaryComputeEnv(wspId);
+            launchRequest.computeEnvId(ce.getId());
+            launchRequest.workDir( coalesce(launchRequest.getWorkDir(), ce.getConfig().getWorkDir()) );
+            launchRequest.preRunScript( coalesce(launchRequest.getPreRunScript(), ce.getConfig().getPreRunScript()) );
+            launchRequest.postRunScript( coalesce(launchRequest.getPostRunScript(), ce.getConfig().getPostRunScript()) );
+            launchRequest.configText( coalesce(launchRequest.getConfigText(), ce.getConfig().getNextflowConfig()) );
         }
 
         if (launchRequest.getWorkDir() == null) {
