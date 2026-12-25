@@ -27,6 +27,7 @@ public enum TaskColumn {
     tag("tag", true, Task::getTag),
     status("status", true, Task::getStatus),
     hash("hash", false, Task::getHash),
+    workdir("workdir", false, Task::getWorkdir),
     exit("exit", false, Task::getExit),
     container("container", false, Task::getContainer),
     nativeId("native_id", false, Task::getNativeId),
@@ -38,7 +39,7 @@ public enum TaskColumn {
     peakRss("peakRss", false, Task::getPeakRss, compose(Task::getPeakRss, FormatHelper::formatBits)),
     peakVmem("peakVmem", false, Task::getPeakVmem, compose(Task::getPeakVmem, FormatHelper::formatBits)),
     rchar("rchar", false, Task::getRchar, compose(Task::getRchar, FormatHelper::formatBits)),
-    wchar("wchar", false, Task::getWchar, compose(Task::getWchar, FormatHelper::formatDurationMillis)),
+    wchar("wchar", false, Task::getWchar, compose(Task::getWchar, FormatHelper::formatBits)),
     volCtxt("volCtxt", false, Task::getVolCtxt),
     invCtxt("invCtxt", false, Task::getInvCtxt);
 
